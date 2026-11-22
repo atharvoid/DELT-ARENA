@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Delt Arena Direction</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@400..600&family=Geist:wght@300..700&display=swap">
+<style>
+/* Layout: one centered column (max 1180px). Load-weighted wordmark hero → two live phones side by side with notes → the plan as a document (tables, diagram, lists). */
+:root{
+  --bg:#ECEDEF; --surface:#F7F8F9; --raise:#FFFFFF; --ink:#0C0E11; --ink-2:#434A53; --ink-3:#6F7680;
+  --line:rgba(12,14,17,.13); --line-2:rgba(12,14,17,.06); --accent:#B4421A; --accent-soft:rgba(226,87,31,.09);
+  --sev-over:#B93D10; --sev-under:#3346D6; --sev-clash:#6B45D1; --sev-info:#434A53;
+  --f-display:"Archivo","Arial Narrow","Helvetica Neue",system-ui,sans-serif;
+  --f-ui:"Geist","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  /* The product's own world: a fixed dark UI that reads the same on either page theme */
+  --a-bg:#060709; --a-s1:#0E1013; --a-s2:#15181C; --a-s3:#1E2227; --a-line:rgba(255,255,255,.075); --a-line2:rgba(255,255,255,.14);
+  --a-ink:#F2F3F5; --a-ink2:#9BA2AC; --a-ink3:#5F6670; --chalk:#F1EFEA; --chalk-ink:#0A0B0D;
+  /* Thermal scale: body data only. Cold = under target, ember = in range, white-hot = past recovery */
+  --t-cold:#5468FF; --t-cool:#9B74FF; --t-zone:#FF7A3D; --t-high:#FFB547; --t-hot:#FFEEC0;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A0B0D; --surface:#121418; --raise:#181B20; --ink:#ECEEF1; --ink-2:#A6ADB7; --ink-3:#737A84;
+    --line:rgba(255,255,255,.12); --line-2:rgba(255,255,255,.05); --accent:#FF8A4C; --accent-soft:rgba(255,122,61,.12);
+    --sev-over:#FF9A5C; --sev-under:#8C9BFF; --sev-clash:#B9A0FF; --sev-info:#A6ADB7;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A0B0D; --surface:#121418; --raise:#181B20; --ink:#ECEEF1; --ink-2:#A6ADB7; --ink-3:#737A84;
+  --line:rgba(255,255,255,.12); --line-2:rgba(255,255,255,.05); --accent:#FF8A4C; --accent-soft:rgba(255,122,61,.12);
+  --sev-over:#FF9A5C; --sev-under:#8C9BFF; --sev-clash:#B9A0FF; --sev-info:#A6ADB7;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.eyebrow,.mono-l{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:0}
+h2{font-family:var(--f-display);font-stretch:112%;font-weight:760;font-size:clamp(28px,4.2vw,46px);line-height:1.02;letter-spacing:-.015em;margin:10px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-display);font-stretch:106%;font-weight:700;font-size:20px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+p{margin:0}
+.sec-intro{max-width:66ch;color:var(--ink-2);font-size:17px}
+section.band{border-top:1px solid var(--line);padding-block:clamp(56px,8vw,96px)}
+
+/* nav */
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
+.topnav-in{display:flex;align-items:center;gap:20px;height:52px}
+.brand{font-family:var(--f-display);font-stretch:118%;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;letter-spacing:.01em}
+.brand span{font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--ink-3);margin-left:6px}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;margin-left:auto}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{font-size:13.5px;text-decoration:none;color:var(--ink-2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.navlinks a:hover{background:var(--line-2);color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(48px,7vw,88px) 8px}
+.wordmark{font-family:var(--f-display);font-size:clamp(44px,10.6vw,138px);line-height:.88;letter-spacing:-.01em;margin:18px 0 10px;text-transform:uppercase;display:flex;flex-wrap:wrap;column-gap:.22em}
+.wordmark .w{display:inline-flex;white-space:nowrap}
+.wordmark span span{font-weight:var(--w);font-stretch:var(--x)}
+.wm-cap{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:28px}
+.lede{font-size:clamp(18px,2.1vw,22px);line-height:1.5;max-width:60ch;color:var(--ink);text-wrap:pretty}
+.lede b{font-weight:600}
+.facts{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts li{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.facts b{font-family:var(--f-display);font-stretch:112%;font-weight:760;font-size:22px;line-height:1.1}
+.facts span{font-size:14px;color:var(--ink-2);line-height:1.45}
+
+/* screens */
+.screens{padding-block:clamp(40px,6vw,72px) clamp(56px,8vw,96px)}
+.phones{display:grid;grid-template-columns:1fr;gap:64px;margin-top:40px;overflow-x:clip}
+@media (min-width:920px){.phones{grid-template-columns:1fr 1fr;gap:48px}}
+.phone-col{margin:0;display:flex;flex-direction:column;gap:22px;min-width:0}
+.pc-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pc-head .tag{font-family:var(--f-display);font-stretch:118%;font-weight:800;font-size:15px;background:var(--ink);color:var(--bg);border-radius:8px;padding:3px 9px}
+.pc-head h3{margin:0;font-size:24px}
+.pc-purpose{color:var(--ink-2);font-size:15.5px;max-width:52ch}
+.try{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink-2)}
+.try b{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.try span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface)}
+.notes{list-style:none;counter-reset:n;padding:0;margin:4px 0 0;display:grid;gap:14px}
+.notes li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.notes li::before{content:counter(n);font-family:var(--f-mono);font-size:11px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);margin-top:1px}
+.notes b{color:var(--ink);font-weight:600}
+
+/* ================= PHONE FRAME ================= */
+.phone-fit{width:100%;max-width:415px;margin-inline:auto;height:calc(874px * var(--s,1));position:relative}
+.phone{position:absolute;top:0;left:0;width:415px;height:874px;transform:scale(var(--s,1));transform-origin:0 0;border-radius:64px;padding:11px;
+  background:linear-gradient(150deg,#3a3e45 0%,#16181b 22%,#0b0c0e 60%,#2a2d32 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08),inset 0 0 0 4px #050506,0 40px 90px -30px rgba(0,0,0,.6),0 12px 28px -10px rgba(0,0,0,.35)}
+.screen{position:relative;width:393px;height:852px;border-radius:53px;overflow:hidden;background:var(--a-bg);color:var(--a-ink);font-family:var(--f-ui);font-size:15px;line-height:1.4;isolation:isolate;-webkit-font-smoothing:antialiased}
+.statusbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:4px 32px 0 46px;z-index:30;background:linear-gradient(var(--a-bg) 55%,rgba(6,7,9,0));font-weight:600;font-size:16px;color:var(--a-ink);pointer-events:none}
+.statusbar .icons{display:flex;gap:6px;align-items:center}
+.statusbar svg{fill:currentColor;display:block}
+.island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;background:#000;border-radius:20px;z-index:31}
+.homebar{position:absolute;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:rgba(255,255,255,.8);z-index:45;pointer-events:none}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:60px 18px 0;scrollbar-width:none;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{display:none}
+.screen button{border:0;background:none;color:inherit;font:inherit}
+.screen :focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
+.ml{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--a-ink2)}
+.spot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;position:relative;
+  background:conic-gradient(from 210deg,var(--t-cold),var(--t-cool),var(--t-zone),var(--t-high),var(--t-cold))}
+.spot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--a-s1);box-shadow:inset 0 0 0 2.5px var(--a-s1)}
+.spot::before{content:"";position:absolute;left:5.5px;top:5.5px;width:3px;height:3px;border-radius:50%;background:var(--a-ink);z-index:1}
+.c-cold{color:var(--t-cold)} .c-cool{color:var(--t-cool)} .c-zone{color:var(--t-zone)} .c-high{color:var(--t-high)} .c-hot{color:var(--t-hot)}
+
+/* ----- Screen A: Today ----- */
+.a-head{padding:2px 2px 0}
+.a-verdict{font-family:var(--f-display);font-stretch:106%;font-weight:760;font-size:24px;line-height:1.1;letter-spacing:-.012em;margin:10px 0 14px;text-wrap:balance;color:var(--a-ink);transition:opacity .3s}
+.a-verdict .soft{color:var(--a-ink2)}
+.a-chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;line-height:1;padding:7px 10px;border-radius:999px;background:var(--a-s2);color:var(--a-ink2);border:1px solid var(--a-line);white-space:nowrap}
+.chip b{color:var(--a-ink);font-weight:650;font-variant-numeric:tabular-nums}
+.ring-block{margin-top:16px;position:relative}
+.ring-sides{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;color:var(--a-ink3);padding:0 4px}
+#ring{display:block;width:100%;max-width:322px;height:auto;margin:-2px auto 0;overflow:visible}
+#ring .seg{cursor:pointer;transition:opacity .25s}
+#ring.focus .seg{opacity:.28}
+#ring.focus .seg.sel{opacity:1}
+#ring .lbl{font-family:var(--f-mono);font-size:8.2px;letter-spacing:.06em;fill:var(--a-ink2)}
+#ring .rc-top{font-family:var(--f-mono);font-size:7.5px;letter-spacing:.14em;fill:var(--a-ink2)}
+#ring .rc-big{font-family:var(--f-display);font-size:38px;font-weight:800;font-stretch:112%;fill:var(--a-ink)}
+#ring .rc-sub{font-family:var(--f-mono);font-size:7.6px;letter-spacing:.06em;fill:var(--a-ink2)}
+.legend{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;color:var(--a-ink3);margin-top:2px}
+.legend i{display:block;width:92px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--t-cold),var(--t-cool),var(--t-zone),var(--t-high),var(--t-hot))}
+.legend em{font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--f-ui);font-size:11px;color:var(--a-ink3)}
+.unpaired{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.unpaired span{font-size:11.5px;color:var(--a-ink2);padding:5px 9px;border-radius:999px;border:1px solid var(--a-line);display:flex;align-items:center;gap:6px}
+.unpaired span::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.unpaired b{color:var(--a-ink);font-weight:600}
+
+.card{background:var(--a-s1);border:1px solid var(--a-line);border-radius:24px;padding:16px;margin-top:12px}
+.card-eb{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--a-ink2)}
+.sev{margin-left:auto;font-size:10px;padding:4px 8px;border-radius:999px;background:var(--a-s2);border:1px solid var(--a-line);color:var(--a-ink2);white-space:nowrap}
+.sev.cold{color:var(--t-cold);border-color:rgba(84,104,255,.35);background:rgba(84,104,255,.08)}
+.sev.zone{color:var(--t-zone);border-color:rgba(255,122,61,.35);background:rgba(255,122,61,.08)}
+.sev.high{color:var(--t-high);border-color:rgba(255,181,71,.32);background:rgba(255,181,71,.07)}
+.card h4{font-family:var(--f-display);font-stretch:106%;font-weight:720;font-size:20px;line-height:1.15;margin:11px 0 6px;color:var(--a-ink);text-wrap:balance}
+.card p{font-size:14px;line-height:1.45;color:var(--a-ink2)}
+.card p b{color:var(--a-ink);font-weight:600}
+.cmp{display:grid;gap:12px;margin:14px 0}
+.cmp-row{display:grid;grid-template-columns:52px 1fr 40px;align-items:center;gap:10px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;color:var(--a-ink2)}
+.cmp-row .v{text-align:right;color:var(--a-ink);font-size:12px}
+.track{position:relative;height:8px;border-radius:4px;background:var(--a-s3)}
+.track .band{position:absolute;top:-4px;bottom:-4px;border:1px dashed rgba(255,255,255,.3);border-radius:4px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;transition:width .9s cubic-bezier(.2,.8,.2,1),background .6s}
+.diff{background:var(--a-bg);border:1px solid var(--a-line);border-radius:14px;padding:10px 12px;font-family:var(--f-mono);font-size:11.5px;line-height:1.5}
+.diff-h{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--a-ink3);margin-bottom:6px;display:flex;justify-content:space-between}
+.dl{display:grid;grid-template-columns:12px 1fr auto 62px;gap:8px;padding:3px 0;color:var(--a-ink)}
+.dl span:last-child{text-align:right;color:var(--a-ink2)}
+.dl.add span:first-child{color:var(--t-zone)}
+.dl.cut span:first-child{color:var(--t-cold)}
+.dl.cut span:nth-child(3){color:var(--a-ink2)}
+.dl.res{border-top:1px solid var(--a-line);margin-top:4px;padding-top:7px}
+.dl.res span{color:var(--a-ink2)} .dl.res span:last-child{color:var(--t-zone)}
+.math{margin-top:10px;background:var(--a-bg);border:1px solid var(--a-line);border-radius:14px;padding:10px 12px;font-family:var(--f-mono);font-size:10.8px;line-height:1.6;color:var(--a-ink2)}
+.math .mh{color:var(--a-ink);letter-spacing:.06em}
+.math .mr{display:flex;justify-content:space-between;gap:8px}
+.math .mr b{color:var(--a-ink);font-weight:500}
+.math .note{font-family:var(--f-ui);font-size:11px;color:var(--a-ink3);margin-top:6px;line-height:1.4}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btn{height:44px;padding:0 18px;border-radius:22px;font-weight:620;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.screen .btn.chalk{background:var(--chalk);color:var(--chalk-ink)}
+.screen .btn.ghost{border:1px solid var(--a-line2);color:var(--a-ink)}
+.screen .btn.done{background:rgba(255,122,61,.12);color:var(--t-zone);border:1px solid rgba(255,122,61,.35)}
+.tgt-row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:11px 0;border-top:1px solid var(--a-line)}
+.tgt-row:first-of-type{border-top:0;padding-top:4px}
+.tn{font-size:14px;font-weight:600;color:var(--a-ink)}
+.tv{font-family:var(--f-mono);font-size:12.5px;color:var(--a-ink);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.tv.up::before{content:"▲";font-size:8px;color:var(--t-zone)}
+.tv.hold::before{content:"=";color:var(--a-ink2)}
+.tr{grid-column:1/-1;font-size:12px;color:var(--a-ink3);line-height:1.4}
+.drills{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:1px;background:var(--a-line);border-radius:12px;overflow:hidden;border:1px solid var(--a-line)}
+.drills li{display:flex;justify-content:space-between;gap:10px;background:var(--a-s2);padding:9px 12px;font-size:13px;color:var(--a-ink)}
+.drills li span:last-child{font-family:var(--f-mono);font-size:12px;color:var(--a-ink2)}
+.pain-q{margin-top:14px;font-size:12.5px;color:var(--a-ink2)}
+.segbar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;background:var(--a-bg);padding:4px;border-radius:14px;border:1px solid var(--a-line)}
+.segbar button{height:36px;border-radius:10px;font-size:13px;font-weight:560;color:var(--a-ink2)}
+.segbar button[aria-pressed="true"]{background:var(--chalk);color:var(--chalk-ink)}
+.reply{margin-top:10px;font-size:13px;line-height:1.45;color:var(--a-ink);background:var(--a-s2);border-radius:12px;padding:10px 12px;display:flex;gap:8px}
+.reply .spot{margin-top:2px}
+.reply .spot::after{background:var(--a-s2);box-shadow:inset 0 0 0 2.5px var(--a-s2)}
+.safety{display:flex;gap:9px;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,181,71,.06);border:1px solid rgba(255,181,71,.2);font-size:11.5px;line-height:1.45;color:#D9CBB0}
+.safety svg{flex:none;margin-top:1px}
+.meter{position:relative;height:10px;border-radius:5px;background:var(--a-s3);margin:12px 0 12px;overflow:hidden}
+.meter span{position:absolute;top:0;bottom:0;left:0;border-radius:5px}
+.meter .m1{width:56%;background:linear-gradient(90deg,var(--t-cool),var(--t-zone))}
+.meter .m2{left:56%;width:8%;background:repeating-linear-gradient(135deg,rgba(255,122,61,.55) 0 3px,rgba(255,122,61,.15) 3px 6px);border-radius:0}
+.meter-l{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:10px;color:var(--a-ink3);margin-top:-6px;margin-bottom:10px}
+.pad-a{height:170px}
+
+.ask{position:absolute;left:14px;right:14px;bottom:100px;height:48px;border-radius:24px;z-index:25;display:flex;align-items:center;gap:10px;padding:0 8px 0 16px;
+  background:rgba(22,24,28,.78);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--a-line2)!important;text-align:left}
+.ask .spot::after{background:#16181c;box-shadow:inset 0 0 0 2.5px #16181c}
+.ask-t{font-weight:620;font-size:14px;color:var(--a-ink);white-space:nowrap}
+.ask-h{font-size:13px;color:var(--a-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.ask .mic{width:34px;height:34px;border-radius:50%;background:var(--a-s3);display:grid;place-items:center;flex:none}
+.dock{position:absolute;left:0;right:0;bottom:0;height:94px;z-index:20;isolation:auto;display:flex;align-items:flex-start;justify-content:space-between;padding:10px 14px 0;
+  background:var(--a-bg)}
+.dock::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:96px;background:linear-gradient(rgba(6,7,9,0),rgba(6,7,9,.9) 55%,var(--a-bg));pointer-events:none}
+.screen .tab{display:flex;flex-direction:column;align-items:center;gap:3px;width:50px;font-size:10px;font-weight:500;color:var(--a-ink3);padding-top:4px}
+.screen .tab svg{stroke:currentColor;fill:none;stroke-width:1.8}
+.screen .tab.on{color:var(--a-ink)}
+.start{white-space:nowrap;height:50px;padding:0 18px 0 8px;border-radius:25px;background:var(--chalk)!important;color:var(--chalk-ink)!important;display:flex;align-items:center;gap:9px;font-family:var(--f-display);font-stretch:108%;font-weight:760!important;font-size:14.5px!important;box-shadow:0 8px 24px -8px rgba(241,239,234,.35)}
+.start i{width:26px;height:26px;border-radius:50%;background:var(--chalk-ink);display:grid;place-items:center}
+
+.sheet{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:flex-end}
+.sheet-scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet-panel{position:relative;height:84%;background:var(--a-s1);border-radius:30px 30px 0 0;border-top:1px solid var(--a-line2);display:flex;flex-direction:column;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--a-line2);margin:8px auto 4px}
+.sheet-h{display:flex;align-items:center;gap:8px;padding:8px 16px 12px;border-bottom:1px solid var(--a-line)}
+.sheet-h b{font-family:var(--f-display);font-stretch:108%;font-weight:760;font-size:17px}
+.sheet-h .ml{font-size:9.5px;color:var(--a-ink3)}
+.sheet-h .x{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--a-s3)!important;display:grid;place-items:center;font-size:18px;line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.msg{max-width:86%;font-size:13.5px;line-height:1.45;padding:10px 13px;border-radius:18px}
+.msg.me{align-self:flex-end;background:var(--chalk);color:var(--chalk-ink);border-bottom-right-radius:6px}
+.msg.sp{align-self:flex-start;background:var(--a-s2);color:var(--a-ink);border-bottom-left-radius:6px;border:1px solid var(--a-line)}
+.msg.sp ul{margin:6px 0 0;padding-left:16px}
+.msg.sp li{margin:3px 0}
+.msg .safety{margin-top:10px}
+.msg .btn{height:36px;font-size:13px;margin-top:10px;padding:0 14px}
+.replies{display:flex;gap:6px;flex-wrap:wrap;padding:6px 14px 10px}
+.replies button{font-size:12.5px;padding:8px 12px;border-radius:999px;border:1px solid var(--a-line2)!important;color:var(--a-ink)}
+.composer{margin:0 14px 30px;height:46px;border-radius:23px;background:var(--a-s2);border:1px solid var(--a-line);display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 16px;color:var(--a-ink3);font-size:14px}
+.composer .mic{width:34px;height:34px;border-radius:50%;background:var(--a-s3);display:grid;place-items:center}
+
+/* ----- Screen B: Live session ----- */
+.b-row{display:flex;align-items:flex-end;gap:12px}
+.b-live{display:flex;align-items:center;gap:7px}
+.b-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t-zone);box-shadow:0 0 0 3px rgba(255,122,61,.2);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.b-timer{font-family:var(--f-display);font-stretch:112%;font-weight:760;font-size:38px;line-height:1;font-variant-numeric:tabular-nums;margin-top:6px;letter-spacing:-.01em}
+.b-hr{margin-left:auto;display:flex;align-items:baseline;gap:5px;padding-bottom:3px}
+.b-hr svg{align-self:center;animation:beat 1s ease-in-out infinite;fill:var(--t-zone)}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.b-hr b{font-family:var(--f-display);font-stretch:108%;font-weight:720;font-size:22px;font-variant-numeric:tabular-nums}
+.b-hr span{font-family:var(--f-mono);font-size:10px;color:var(--a-ink2)}
+.b-end{height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--a-line2)!important;font-size:13px;font-weight:600;margin-bottom:2px}
+.b-prog{display:flex;gap:4px;margin-top:14px}
+.b-prog i{flex:1;height:4px;border-radius:2px;background:var(--a-s3);position:relative;overflow:hidden}
+.b-prog i.pfin{flex:.7;background:transparent;border:1px dashed var(--a-line2);height:4px}
+.b-prog i b{position:absolute;inset:0 auto 0 0;background:var(--chalk);border-radius:2px;transition:width .5s}
+.b-prog i.cur b{background:var(--t-zone)}
+.b-ex{margin-top:22px}
+.b-name{font-family:var(--f-display);font-stretch:108%;font-weight:760;font-size:26px;line-height:1.05;margin:6px 0 10px;letter-spacing:-.01em}
+.b-tags{display:flex;gap:5px;flex-wrap:wrap}
+.b-tags span{font-size:11.5px;padding:5px 9px;border-radius:999px;background:var(--a-s2);color:var(--a-ink2);border:1px solid var(--a-line)}
+.b-tags span.tgt{background:transparent;color:var(--a-ink);border-color:var(--a-line2)}
+.b-sets{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px}
+.b-sets li{display:grid;grid-template-columns:22px 1fr auto 96px 18px;align-items:center;gap:8px;height:38px;padding:0 10px;border-radius:12px;font-variant-numeric:tabular-nums}
+.b-sets .sn{font-family:var(--f-mono);font-size:11px;color:var(--a-ink3)}
+.b-sets .sv{font-family:var(--f-display);font-stretch:106%;font-weight:680;font-size:16px}
+.b-sets .sv i{font-style:normal;color:var(--a-ink3);font-weight:400;margin:0 2px}
+.b-sets .sr{font-family:var(--f-mono);font-size:10.5px;color:var(--a-ink2)}
+.b-sets .sl{font-family:var(--f-mono);font-size:10px;color:var(--a-ink3);text-align:right}
+.b-sets .sc{width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.b-sets li.done{background:var(--a-s1)}
+.b-sets li.done .sc{background:var(--chalk)}
+.b-sets li.cur{background:rgba(255,122,61,.07);box-shadow:inset 0 0 0 1px rgba(255,122,61,.35)}
+.b-sets li.cur .sv{color:var(--a-ink2)}
+.b-sets li.cur .sc{border:1.5px solid var(--t-zone)}
+.b-sets li.todo{opacity:.5}
+.b-sets li.todo .sc{border:1.5px dashed var(--a-line2)}
+.b-input{margin-top:12px;background:var(--a-s1);border:1px solid var(--a-line);border-radius:26px;padding:14px 14px 14px}
+.b-input .ml{display:flex;justify-content:space-between;color:var(--a-ink3);font-size:9.5px}
+.nums{display:grid;grid-template-columns:1.65fr 20px 1fr;align-items:start;gap:8px;margin-top:8px}
+.num{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px;padding:4px 0}
+.num .nv{touch-action:none;cursor:ns-resize;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;min-height:90px;justify-content:center}
+.num .big{font-family:var(--f-display);font-size:66px;line-height:.92;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:font-weight .3s,font-stretch .3s,transform .12s;display:block}
+.num.drag .big{transform:scale(1.03)}
+.num .nl{font-family:var(--f-mono);font-size:9.8px;color:var(--a-ink2);margin-top:6px;text-align:center;letter-spacing:.02em}
+.steps{display:flex;gap:6px}
+.steps button{width:48px;height:36px;border-radius:12px;background:var(--a-s3)!important;font-size:19px;line-height:1;color:var(--a-ink)}
+.times{font-family:var(--f-display);font-size:26px;color:var(--a-ink3);text-align:center;padding-top:28px}
+.rir{display:flex;align-items:center;gap:10px;margin-top:14px}
+.rir .ml{font-size:9.5px;color:var(--a-ink2);flex:none;width:58px;line-height:1.3}
+.rir .segbar{flex:1;margin:0}
+.rir .segbar button{height:34px}
+.flag{font-size:12px;color:var(--a-ink2);text-decoration:underline;text-underline-offset:3px;flex:none}
+.flags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.flags button{font-size:12px;padding:7px 10px;border-radius:999px;border:1px solid var(--a-line2)!important;color:var(--a-ink)}
+.flags button[aria-pressed="true"]{background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.5)!important;color:var(--t-high)}
+.nudge{display:flex;gap:9px;margin-top:12px;font-size:13px;line-height:1.45;color:var(--a-ink)}
+.nudge .spot{margin-top:2px}
+.nudge .spot::after{background:var(--a-bg);box-shadow:inset 0 0 0 2.5px var(--a-bg)}
+.b-input .nudge .spot::after{background:var(--a-s1);box-shadow:inset 0 0 0 2.5px var(--a-s1)}
+.b-log{margin-top:14px;width:100%;height:60px;border-radius:20px;background:var(--chalk)!important;color:var(--chalk-ink)!important;font-family:var(--f-display);font-stretch:110%;font-weight:780!important;font-size:18px!important;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px -12px rgba(241,239,234,.4)}
+.b-log span{font-family:var(--f-mono);font-weight:500;font-size:13px;opacity:.6;font-stretch:100%}
+.b-rest{margin-top:12px}
+.rest-card{background:var(--a-s1);border:1px solid var(--a-line);border-radius:26px;padding:16px;display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.rest-ring{position:relative;width:150px;height:150px}
+.rest-ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.rest-ring circle{fill:none;stroke-width:8}
+.rr-track{stroke:var(--a-s3)}
+.rr-fill{stroke:var(--t-zone);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.rest-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rest-mid b{font-family:var(--f-display);font-stretch:112%;font-weight:780;font-size:38px;line-height:1;font-variant-numeric:tabular-nums;margin-top:4px}
+.logged{font-family:var(--f-display);font-stretch:106%;font-weight:700;font-size:17px;line-height:1.2}
+.e1{font-family:var(--f-mono);font-size:11px;color:var(--a-ink2);margin-top:5px;line-height:1.4}
+.e1 b{color:var(--t-zone);font-weight:500}
+.rest-btns{display:flex;gap:5px;margin-top:12px}
+.rest-btns button{flex:1;height:36px;border-radius:12px;background:var(--a-s3)!important;font-size:12.5px;font-weight:600}
+.rest-btns button:last-child{background:var(--chalk)!important;color:var(--chalk-ink)}
+.rest-next{margin-top:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--a-line);font-size:13px;color:var(--a-ink)}
+.rest-next .ml{display:block;font-size:9.5px;margin-bottom:3px;color:var(--a-ink3)}
+.rest-la{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:11.5px;color:var(--a-ink3)}
+.b-done{margin-top:12px;background:var(--a-s1);border:1px solid var(--a-line);border-radius:26px;padding:18px}
+.b-done h4{font-family:var(--f-display);font-stretch:108%;font-weight:760;font-size:22px;margin:6px 0 6px}
+.b-done p{font-size:13.5px;color:var(--a-ink2)}
+.sec-l{font-family:var(--f-mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--a-ink3);margin:24px 2px 10px}
+.load{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:14px;border-radius:20px;border:1px solid var(--a-line)}
+.ld{display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:12px;color:var(--a-ink2)}
+.ld b{font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--a-ink);font-variant-numeric:tabular-nums}
+.ld i{grid-column:1/-1;height:5px;border-radius:3px;background:var(--a-s3);position:relative;overflow:hidden}
+.ld i u{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--t-cool),var(--t-zone));border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.ld.full i u{background:var(--t-zone);box-shadow:0 0 8px rgba(255,122,61,.6)}
+.nxt{list-style:none;padding:0;margin:0;display:grid;gap:1px;background:var(--a-line);border-radius:18px;overflow:hidden;border:1px solid var(--a-line)}
+.nxt li{background:var(--a-s1);padding:12px 14px;display:grid;grid-template-columns:20px 1fr auto;gap:2px 10px;align-items:baseline}
+.nxt .ni{font-family:var(--f-mono);font-size:10.5px;color:var(--a-ink3)}
+.nxt .nn{font-size:14px;font-weight:600}
+.nxt .np{font-family:var(--f-mono);font-size:11.5px;color:var(--a-ink2);white-space:nowrap}
+.nxt .nd{grid-column:2/-1;font-size:11.5px;color:var(--a-ink3)}
+.nxt li.ok{opacity:.45}
+.fin{margin-top:10px;border-radius:20px;padding:14px;background:linear-gradient(160deg,rgba(84,104,255,.10),rgba(255,122,61,.06));border:1px solid var(--a-line2)}
+.fin b{display:block;font-family:var(--f-display);font-stretch:108%;font-weight:740;font-size:18px;margin-top:4px}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.caps button{height:68px;border-radius:14px;background:var(--a-s2)!important;border:1px solid var(--a-line)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11.5px;font-weight:560;color:var(--a-ink);line-height:1.15;text-align:center;padding:0 4px}
+.caps button svg{stroke:currentColor;fill:none;stroke-width:1.7}
+.caps button[aria-pressed="true"]{background:var(--chalk)!important;color:var(--chalk-ink)}
+.cap-out{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--a-ink2)}
+.cap-out b{color:var(--a-ink);font-weight:600}
+.cap-out .mono{font-family:var(--f-mono);font-size:11.5px;color:var(--a-ink)}
+.pad-b{height:60px}
+
+/* ================= PLAN DOCUMENT ================= */
+.camps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:32px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pcard .who{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
+.pcard p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.pcard p b{color:var(--ink);font-weight:600}
+.pcard .miss{border-top:1px solid var(--line);padding-top:10px}
+.gapline{margin-top:28px;font-family:var(--f-display);font-stretch:110%;font-weight:720;font-size:clamp(20px,2.4vw,27px);line-height:1.2;max-width:34ch;text-wrap:balance}
+.gapline span{color:var(--accent)}
+.tbl-wrap{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:top}
+thead th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:500;background:var(--raise);white-space:nowrap}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{font-weight:600;color:var(--ink)}
+td{color:var(--ink-2)}
+.mx td{text-align:center;line-height:1}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle}
+.dot.f{background:currentColor}
+.dot.h{background:linear-gradient(90deg,currentColor 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px currentColor}
+.dot.n{box-shadow:inset 0 0 0 1.5px currentColor}
+.fine .dot{width:9px;height:9px;margin:0 3px 0 0;vertical-align:-1px}
+.mx thead th:not(:first-child){text-align:center}
+.mx tbody th{font-weight:500;font-size:13.5px;min-width:220px}
+.mx .y{color:var(--ink)} .mx .p{color:var(--ink-2)} .mx .n{color:var(--ink-3);opacity:.6}
+.mx .us{background:var(--accent-soft);color:var(--accent)}
+.fine{font-size:12.5px;color:var(--ink-3);margin-top:10px;max-width:80ch}
+.shifts td:first-child{color:var(--ink);font-weight:500;min-width:170px}
+.shifts td:nth-child(2){color:var(--ink);min-width:260px}
+.shifts td:nth-child(3){min-width:240px}
+.shifts{font-size:14.5px}
+
+.flow{display:grid;grid-template-columns:1fr;gap:10px;margin-top:36px}
+@media (min-width:900px){.flow{grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr;gap:6px;align-items:stretch}}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;min-width:0}
+.node .mono-l{color:var(--accent)}
+.node b{display:block;font-family:var(--f-display);font-stretch:110%;font-weight:760;font-size:19px;margin:4px 0 6px}
+.node p{font-size:13px;color:var(--ink-2);line-height:1.5}
+.node.key{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.node.key p{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.node.key .mono-l{color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
+.arrow{display:grid;place-items:center;color:var(--ink-3);font-size:18px}
+.arrow::before{content:"↓"}
+@media (min-width:900px){.arrow::before{content:"→"}}
+.loop{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+.loop div{flex:1 1 280px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink-2)}
+.loop b{color:var(--ink);font-weight:600}
+.trust{margin-top:40px;display:grid;grid-template-columns:1fr;gap:16px;align-items:start;padding:28px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+@media (min-width:900px){.trust{grid-template-columns:1.1fr 1fr;gap:40px}}
+.trust q{quotes:none;font-family:var(--f-display);font-stretch:112%;font-weight:760;font-size:clamp(22px,2.8vw,32px);line-height:1.12;text-wrap:balance}
+.trust p{color:var(--ink-2);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;margin-top:40px}
+.cols ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px;display:grid;gap:6px}
+.cols ul b{color:var(--ink);font-weight:600}
+.cols h3{display:flex;align-items:center;gap:10px}
+.cols h3 .mono-l{font-size:10.5px}
+
+.steps-ol{list-style:none;counter-reset:s;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.steps-ol li{counter-increment:s;background:var(--surface);padding:16px;font-size:14px;color:var(--ink-2);line-height:1.5}
+.steps-ol li::before{content:"Step " counter(s);display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.steps-ol b{display:block;color:var(--ink);font-family:var(--f-display);font-stretch:108%;font-weight:720;font-size:17px;margin-bottom:4px}
+.goal td,.goal th{font-size:13.5px}
+.goal tbody th{white-space:nowrap}
+
+.lint{margin-top:28px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.lint-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);background:var(--raise)}
+.lint-row{display:grid;grid-template-columns:86px 1fr;gap:6px 14px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+.lint-row:last-child{border-bottom:0}
+.lint-row .sv{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.lint-row .msg2{font-family:var(--f-mono);font-size:13px;color:var(--ink);line-height:1.5}
+.lint-row .why{grid-column:2;font-size:13px;color:var(--ink-3)}
+.s-over{color:var(--sev-over)} .s-under{color:var(--sev-under)} .s-clash{color:var(--sev-clash)} .s-info{color:var(--sev-info)}
+@media (max-width:560px){.lint-row{grid-template-columns:1fr}.lint-row .why{grid-column:1}}
+
+.feas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:32px}
+.feas .pcard h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.feas .pcard h3 span{font-family:var(--f-mono);font-size:11px;font-weight:500;color:var(--ink-3);font-stretch:100%}
+.feas ul{margin:0;padding-left:18px;display:grid;gap:7px;font-size:14px;color:var(--ink-2)}
+.feas ul b{color:var(--ink);font-weight:600}
+
+.lang{display:grid;grid-template-columns:1fr;gap:16px;margin-top:32px}
+@media (min-width:900px){.lang{grid-template-columns:1fr 1fr}}
+.spec{background:var(--a-bg);color:var(--a-ink);border-radius:18px;padding:22px;min-width:0;border:1px solid var(--line)}
+.spec .ml{color:var(--a-ink3)}
+.ramp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.ramp div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ramp i{height:64px;border-radius:10px;display:block}
+.ramp b{font-family:var(--f-display);font-stretch:108%;font-weight:720;font-size:14px}
+.ramp span{font-size:11.5px;color:var(--a-ink2);line-height:1.35}
+.chalkrow{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--a-line);font-size:13px;color:var(--a-ink2)}
+.chalkrow i{width:64px;height:36px;border-radius:18px;background:var(--chalk);flex:none}
+.chalkrow b{color:var(--a-ink);font-weight:600}
+.spec-num{display:flex;align-items:flex-end;gap:14px;min-height:130px;margin-top:10px}
+.spec-num .big{font-family:var(--f-display);font-size:clamp(64px,9vw,104px);line-height:.85;font-variant-numeric:tabular-nums;transition:font-weight .2s,font-stretch .2s}
+.spec-num .u{font-family:var(--f-mono);font-size:13px;color:var(--a-ink2);padding-bottom:8px}
+.spec input[type=range]{width:100%;accent-color:var(--t-zone);margin-top:16px}
+.spec-row{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--a-ink2);margin-top:4px}
+.typeroles{display:grid;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--a-line)}
+.typeroles div{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:baseline;font-size:13px;color:var(--a-ink2)}
+.typeroles .r1{font-family:var(--f-display);font-stretch:118%;font-weight:800;font-size:20px;color:var(--a-ink)}
+.typeroles .r2{font-family:var(--f-ui);font-size:17px;color:var(--a-ink)}
+.typeroles .r3{font-family:var(--f-mono);font-size:14px;color:var(--a-ink)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 28px;margin-top:36px}
+.rules div{border-top:1px solid var(--line);padding-top:12px}
+.rules b{display:block;font-family:var(--f-display);font-stretch:108%;font-weight:720;font-size:17px;margin-bottom:4px}
+.rules p{font-size:14px;color:var(--ink-2)}
+
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:32px}
+.phases .pcard .mono-l{color:var(--accent)}
+.phases ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);display:grid;gap:5px}
+.qs{margin-top:40px;display:grid;gap:0;border-top:1px solid var(--line)}
+.qs div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0;border-bottom:1px solid var(--line)}
+@media (min-width:800px){.qs div{grid-template-columns:280px 1fr;gap:24px}}
+.qs b{font-family:var(--f-display);font-stretch:108%;font-weight:720;font-size:17px;line-height:1.3}
+.qs p{color:var(--ink-2);font-size:14.5px}
+.src{columns:2 320px;column-gap:32px;margin:24px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+.src li{margin-bottom:8px;break-inside:avoid}
+.src a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}
+footer{border-top:1px solid var(--line);padding-block:28px 48px;font-size:13px;color:var(--ink-3)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<nav class="topnav" aria-label="Sections"><div class="wrap topnav-in">
+  <a class="brand" href="#top">Delt Arena<span>0.1</span></a>
+  <div class="navlinks">
+    <a href="#screens">Screens</a><a href="#market">Market</a><a href="#shifts">What changes</a><a href="#system">System</a><a href="#program">Programs</a><a href="#capture">Cardio capture</a><a href="#feasibility">Feasibility</a><a href="#language">Design</a><a href="#roadmap">Roadmap</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <p class="eyebrow">Design direction 0.1 · 22 Nov 2026 · Mobile, iOS first</p>
+  <h1 class="wordmark" aria-label="Delt Arena">
+    <span class="w" aria-hidden="true"><span style="--w:140;--x:82%">D</span><span style="--w:240;--x:88%">E</span><span style="--w:340;--x:94%">L</span><span style="--w:440;--x:100%">T</span></span>
+    <span class="w" aria-hidden="true"><span style="--w:540;--x:105%">A</span><span style="--w:640;--x:110%">R</span><span style="--w:740;--x:115%">E</span><span style="--w:840;--x:120%">N</span><span style="--w:920;--x:125%">A</span></span>
+  </h1>
+  <p class="wm-cap">Each letter is set heavier than the one before it. Progressive overload, applied to type.</p>
+  <p class="lede">A training app for people who lift, run, climb stairs and swim, and want one place that understands all of it. Every rep, step and stroke lands in <b>one ledger</b>. A <b>rules engine</b> does the math. An agent called <b>Spotter</b> reads the results, tells you what's off, and rewrites your plan when you say yes.</p>
+  <ul class="facts">
+    <li><b>1 tap</b><span>to log a set that hits its target. The next set arrives pre-filled.</span></li>
+    <li><b>3 ways</b><span>to capture gym cardio without typing: Bluetooth, a photo of the console, or steps from your pocket.</span></li>
+    <li><b>0 made-up numbers</b><span>Spotter only quotes figures the engine computed, and each one links back to your sets.</span></li>
+  </ul>
+</div></header>
+
+<section class="screens" id="screens"><div class="wrap">
+  <p class="eyebrow">The preview</p>
+  <h2>Two screens to judge the direction</h2>
+  <p class="sec-intro">These are the two screens that decide whether the product works: the one you open every morning, and the one you hold between sets. Both are live prototypes, so tap, drag and log. The plan that produced them follows below.</p>
+
+  <div class="phones">
+    <!-- ================= SCREEN A ================= -->
+    <figure class="phone-col">
+      <div class="pc-head"><span class="tag">A</span><h3>Today</h3></div>
+      <p class="pc-purpose">Spotter's surface. Its conclusions arrive as cards you can act on, and the chat waits one tap away.</p>
+      <div class="phone-fit"><div class="phone"><div class="screen" id="scrA">
+        <div class="statusbar"><span>9:41</span><span class="icons">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 12l2.4-2.9a3.4 3.4 0 0 0-4.8 0z"/><path d="M3.3 6.6a6.6 6.6 0 0 1 9.4 0l-1.5 1.8a4.4 4.4 0 0 0-6.4 0z"/><path d="M.8 3.7a10.2 10.2 0 0 1 14.4 0l-1.5 1.8a7.9 7.9 0 0 0-11.4 0z"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="17" height="8.6" rx="2"/><path d="M25 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1s-.6-1.8-1.5-2.1z" opacity=".45"/></svg>
+        </span></div>
+        <div class="island"></div>
+
+        <div class="scroll" id="scrollA">
+          <div class="a-head">
+            <div class="ml">Sat 22 Nov · week 3 of 6 · hypertrophy</div>
+            <h4 class="a-verdict" id="verdict">Recovered and ready. <span class="soft">Your <span class="c-cold">hamstrings</span> are this week's weak link.</span></h4>
+            <div class="a-chips"><span class="chip"><b>82</b> ready</span><span class="chip">HRV <b>64 ms</b> ↑</span><span class="chip">Slept <b>7h 40m</b></span></div>
+          </div>
+
+          <div class="ring-block">
+            <div class="ring-sides"><span>◂ PUSH · FRONT</span><span>BACK · PULL ▸</span></div>
+            <svg id="ring" viewBox="0 0 320 320" role="group" aria-label="Balance ring: weekly hard sets per muscle group, antagonists mirrored"></svg>
+            <div class="legend">COLD <i></i> HOT <em>· hard sets vs your range</em></div>
+            <div class="unpaired"><span class="c-zone"><b>Glutes 8</b></span><span class="c-cool"><b>Calves 5</b></span><span class="c-zone"><b>Forearms 4</b></span></div>
+          </div>
+
+          <article class="card" id="cardBal">
+            <div class="card-eb"><i class="spot"></i>Spotter · balance<span class="sev cold" id="balSev">Cold</span></div>
+            <h4 id="balTitle">Hamstrings are running cold</h4>
+            <p id="balBody"><b>6 hard sets</b> this week against a 10–16 range, while quads sit at <b>19</b>. That's a <b>3.2 : 1</b> quad-to-ham ratio, and your plan allows 1.5 : 1.</p>
+            <div class="cmp" id="cmp"></div>
+            <div class="diff" id="diff">
+              <div class="diff-h"><span>Proposed change</span><span>Tue · Lower A</span></div>
+              <div class="dl add"><span>+</span><span>Romanian deadlift</span><span>3 × 8</span><span>hams +3</span></div>
+              <div class="dl add"><span>+</span><span>Nordic curl, lowering</span><span>2 × 5</span><span>hams +2</span></div>
+              <div class="dl cut"><span>−</span><span>Leg extension</span><span>4 → 1</span><span>quads −3</span></div>
+              <div class="dl res"><span>=</span><span>Hams 11 · Quads 16</span><span></span><span>1.45 : 1</span></div>
+            </div>
+            <div class="math" id="math" hidden>
+              <div class="mh">HAMSTRINGS · hard sets, Mon–Sun</div>
+              <div class="mr"><span>Lying leg curl 4 × 1.0</span><b>4.0</b></div>
+              <div class="mr"><span>Hip thrust 4 × 0.5</span><b>2.0</b></div>
+              <div class="mr"><span>Back squat 4 × 0.0</span><b>0.0</b></div>
+              <div class="mr"><span>Total · range 10–16</span><b class="c-cold">6.0</b></div>
+              <div class="mh" style="margin-top:6px">QUADS</div>
+              <div class="mr"><span>Squat 4 · Hack 4 · Press 4 · Split 3 · Ext 4</span><b class="c-hot">19.0</b></div>
+              <p class="note">A set counts when it ends within 4 reps of failure. Secondary muscles count as half a set. Squats count zero for hamstrings because they barely lengthen under load in a squat.</p>
+            </div>
+            <div class="btns"><button class="btn chalk" id="applyBtn">Apply to Tuesday</button><button class="btn ghost" id="mathBtn" aria-expanded="false" aria-controls="math">Show the math</button></div>
+          </article>
+
+          <article class="card">
+            <div class="card-eb"><i class="spot"></i>Spotter · today's targets<span class="sev">Upper A</span></div>
+            <h4>Three lifts are ready to move</h4>
+            <div class="tgt-row"><span class="tn">Incline dumbbell press</span><span class="tv up">30 → 32.5 kg</span><span class="tr">You hit 12, 12, 11 with 1 in reserve. That's the top of the range, so the load goes up and reps reset to 8.</span></div>
+            <div class="tgt-row"><span class="tn">Chest-supported row</span><span class="tv up">27.5 kg × 12</span><span class="tr">Last week 11, 11, 10, 10. Same load, one more rep per set.</span></div>
+            <div class="tgt-row"><span class="tn">Cable lateral raise</span><span class="tv hold">10 kg · hold</span><span class="tr">Two sets went to failure. Own clean reps at this load first.</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-eb"><i class="spot"></i>Spotter · left shoulder<span class="sev high">Flagged Thu</span></div>
+            <h4>Overhead press swapped, drills added</h4>
+            <p>On Thursday you rated <b>3/10 pain</b> at the front of your left shoulder during overhead press. Today's plan uses <b>landmine press</b> instead, a common swap that keeps your arm out of the full overhead position.</p>
+            <ul class="drills">
+              <li><span>Band external rotation</span><span>2 × 15</span></li>
+              <li><span>Wall slides</span><span>2 × 10</span></li>
+              <li><span>Side-lying external rotation</span><span>2 × 12</span></li>
+            </ul>
+            <div class="pain-q">How does it feel today?</div>
+            <div class="segbar" id="painSeg" role="group" aria-label="Shoulder pain today">
+              <button data-p="0" aria-pressed="false">None</button><button data-p="1" aria-pressed="false">1–3</button><button data-p="2" aria-pressed="false">4–6</button><button data-p="3" aria-pressed="false">7+</button>
+            </div>
+            <div class="reply" id="painReply" hidden><i class="spot"></i><span></span></div>
+            <div class="safety"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span>Spotter isn't a clinician and this isn't a diagnosis. Stop and get it checked by a physio or doctor if the pain is sharp, keeps getting worse, wakes you at night, or comes with numbness, tingling or weakness.</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-eb"><i class="spot"></i>Spotter · cardio<span class="sev">This week</span></div>
+            <h4>Zone 2: 84 of 150 minutes</h4>
+            <div class="meter"><span class="m1"></span><span class="m2"></span></div>
+            <div class="meter-l"><span>84 done</span><span>+12 today</span><span>150</span></div>
+            <p>Today's 12-minute StairMaster finisher brings you to 96. A 40-minute incline walk on Sunday closes most of the rest. Steps are averaging <b>7.9k</b> against your 10k goal.</p>
+          </article>
+          <div class="pad-a"></div>
+        </div>
+
+        <button class="ask" id="askOpen" aria-haspopup="dialog"><i class="spot"></i><span class="ask-t">Ask Spotter</span><span class="ask-h">“my left shoulder hurts on incline press”</span><span class="mic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F3F5" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></button>
+        <nav class="dock" aria-label="App tabs">
+          <button class="tab on" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>Today</button>
+          <button class="tab"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Plan</button>
+          <button class="start" id="startBtn"><i><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1l8 5-8 5z" fill="#F1EFEA"/></svg></i>Start Upper A</button>
+          <button class="tab"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 8l3.5 2v4L12 16l-3.5-2v-4z"/></svg>Arena</button>
+          <button class="tab"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 4-5.2 7-5.2s5.8 1.6 7 5.2"/></svg>You</button>
+        </nav>
+        <div class="homebar"></div>
+
+        <div class="sheet" id="sheet" hidden>
+          <div class="sheet-scrim" data-close></div>
+          <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Ask Spotter">
+            <div class="grab"></div>
+            <div class="sheet-h"><i class="spot"></i><b>Spotter</b><span class="ml">example chat · reads your log</span><button class="x" data-close aria-label="Close">×</button></div>
+            <div class="msgs" id="msgs">
+              <div class="msg me">My left shoulder hurts on incline press. Can you give me some drills?</div>
+              <div class="msg sp">Let's narrow it down first so I don't guess. Where does it hurt, and at what point in the rep?</div>
+            </div>
+            <div class="replies" id="replies">
+              <button data-r="front">Front · at the bottom</button>
+              <button data-r="top">Top · arms overhead</button>
+              <button data-r="back">Back · while lowering</button>
+            </div>
+            <div class="composer"><span>Message Spotter</span><span class="mic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F3F5" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div>
+          </div>
+        </div>
+      </div></div></div>
+      <div class="try"><b>Try</b><span>Tap a ring wedge</span><span>Apply to Tuesday</span><span>Rate your shoulder</span><span>Ask Spotter</span></div>
+      <ol class="notes">
+        <li><span><b>Verdict line.</b> Spotter writes one sentence a day, and it's the first thing you read. It changes as soon as your plan changes.</span></li>
+        <li><span><b>Balance ring.</b> Twelve muscle groups with each antagonist pair mirrored left to right: quads beside hamstrings, chest across from upper back, front delts across from rear delts. Each wedge is this week's hard sets against your own target band, so a balanced week looks symmetrical and a lopsided one looks lopsided.</span></li>
+        <li><span><b>Thermal scale.</b> Cold means under target, ember means in range, white-hot means past what you can recover from. Color is spent only on body data. Every button is chalk white.</span></li>
+        <li><span><b>Plan diff.</b> Spotter proposes changes as a diff with before and after numbers. Nothing changes until you apply it, and "Show the math" lists every set it counted.</span></li>
+        <li><span><b>Pain check-in.</b> A flag set on Thursday follows you: the exercise is swapped, drills are added, today's rating changes the plan, and the safety note says when to see a professional.</span></li>
+        <li><span><b>Ask Spotter.</b> Chat is there for questions like "my left shoulder hurts on incline press" and asks before it answers. It's the fallback, so it doesn't take over the home screen.</span></li>
+      </ol>
+    </figure>
+
+    <!-- ================= SCREEN B ================= -->
+    <figure class="phone-col">
+      <div class="pc-head"><span class="tag">B</span><h3>Live session</h3></div>
+      <p class="pc-purpose">The screen you hold between sets, sweaty and out of breath. Everything you need is under one thumb.</p>
+      <div class="phone-fit"><div class="phone"><div class="screen" id="scrB">
+        <div class="statusbar"><span>10:15</span><span class="icons">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 12l2.4-2.9a3.4 3.4 0 0 0-4.8 0z"/><path d="M3.3 6.6a6.6 6.6 0 0 1 9.4 0l-1.5 1.8a4.4 4.4 0 0 0-6.4 0z"/><path d="M.8 3.7a10.2 10.2 0 0 1 14.4 0l-1.5 1.8a7.9 7.9 0 0 0-11.4 0z"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="14" height="8.6" rx="2"/><path d="M25 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1s-.6-1.8-1.5-2.1z" opacity=".45"/></svg>
+        </span></div>
+        <div class="island"></div>
+
+        <div class="scroll" id="scrollB">
+          <header>
+            <div class="b-row">
+              <div><div class="ml b-live">Upper A · live</div><div class="b-timer" id="bTimer">34:12</div></div>
+              <div class="b-hr" aria-label="Heart rate"><svg width="15" height="14" viewBox="0 0 24 22"><path d="M12 21.5l-1.5-1.3C5.4 15.6 2 12.6 2 8.8 2 5.7 4.4 3.3 7.5 3.3c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.8-8.5 11.4z"/></svg><b id="bHr">128</b><span>BPM</span></div>
+              <button class="b-end">End</button>
+            </div>
+            <div class="b-prog" id="bProg" aria-label="Session progress"></div>
+          </header>
+
+          <section class="b-ex">
+            <div class="ml" id="bMeta">Lift 3 of 6 · set 3 of 3</div>
+            <h4 class="b-name" id="bName">Incline dumbbell press</h4>
+            <div class="b-tags" id="bTags"></div>
+            <ol class="b-sets" id="bSets"></ol>
+          </section>
+
+          <section id="bWork">
+            <div class="b-input">
+              <div class="ml"><span>Spotter target</span><span>drag the numbers ↕</span></div>
+              <div class="nums">
+                <div class="num" id="numW">
+                  <div class="nv" tabindex="0" role="spinbutton" aria-label="Weight" id="nvW"><span class="big" id="wVal">32.5</span><span class="nl" id="wLbl">kg / hand · 76% of est. max</span></div>
+                  <div class="steps"><button data-k="w" data-d="-1" aria-label="Less weight">−</button><button data-k="w" data-d="1" aria-label="More weight">+</button></div>
+                </div>
+                <div class="times">×</div>
+                <div class="num" id="numR">
+                  <div class="nv" tabindex="0" role="spinbutton" aria-label="Reps" id="nvR"><span class="big" id="rVal">8</span><span class="nl" id="rLbl">reps · target 8–10</span></div>
+                  <div class="steps"><button data-k="r" data-d="-1" aria-label="Fewer reps">−</button><button data-k="r" data-d="1" aria-label="More reps">+</button></div>
+                </div>
+              </div>
+              <div class="rir">
+                <span class="ml">Left in the tank</span>
+                <div class="segbar" id="rirSeg" role="group" aria-label="Reps in reserve"><button data-v="0" aria-pressed="false">0</button><button data-v="1" aria-pressed="true">1</button><button data-v="2" aria-pressed="false">2</button><button data-v="3" aria-pressed="false">3+</button></div>
+                <button class="flag" id="flagBtn" aria-expanded="false">Flag pain</button>
+              </div>
+              <div class="flags" id="flags" hidden>
+                <button aria-pressed="false">Left shoulder</button><button aria-pressed="false">Right shoulder</button><button aria-pressed="false">Elbow</button><button aria-pressed="false">Wrist</button><button aria-pressed="false">Chest</button>
+              </div>
+              <p class="nudge" id="nudge"><i class="spot"></i><span></span></p>
+              <button class="b-log" id="logBtn">Log set 3 <span>32.5 × 8</span></button>
+            </div>
+          </section>
+
+          <section class="b-rest" id="bRest" hidden>
+            <div class="rest-card">
+              <div class="rest-ring"><svg viewBox="0 0 160 160"><circle class="rr-track" cx="80" cy="80" r="66"/><circle class="rr-fill" id="rrFill" cx="80" cy="80" r="66" stroke-dasharray="414.7" stroke-dashoffset="0"/></svg><div class="rest-mid"><span class="ml">Rest</span><b id="restT">2:00</b></div></div>
+              <div>
+                <div class="logged" id="restLogged">Logged 32.5 × 8</div>
+                <div class="e1" id="restE1"></div>
+                <div class="rest-btns"><button data-rest="-15">−15s</button><button data-rest="30">+30s</button><button data-rest="skip">Skip</button></div>
+              </div>
+            </div>
+            <p class="nudge" id="restNudge"><i class="spot"></i><span></span></p>
+            <div class="rest-next" id="restNext"></div>
+            <div class="rest-la"><svg width="12" height="13" viewBox="0 0 24 26" fill="none" stroke="#5F6670" stroke-width="2.2"><rect x="4" y="11" width="16" height="12" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>The rest timer also runs on your lock screen and Dynamic Island.</div>
+          </section>
+
+          <section class="b-done" id="bDone" hidden>
+            <div class="ml">All lifts logged</div>
+            <h4>Six lifts, <span id="doneSets">21</span> sets</h4>
+            <p>Spotter will post the debrief when you end the session. The StairMaster finisher is below.</p>
+          </section>
+
+          <div class="sec-l">This session · hard sets by muscle</div>
+          <div class="load" id="bLoad"></div>
+
+          <div class="sec-l">Up next</div>
+          <ol class="nxt" id="bNext"></ol>
+          <div class="fin" id="finisher">
+            <div class="ml">Finisher · cardio</div>
+            <b>StairMaster · 12 min · level 8</b>
+            <div class="caps" id="caps">
+              <button data-cap="pair" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>Pair machine</button>
+              <button data-cap="snap" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Snap console</button>
+              <button data-cap="pocket" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 3c-2 0-3 2-3 5s1 5 3 5 3-2 3-5-1-5-3-5zM6 15h4v3a2 2 0 0 1-4 0zM16 7c-2 0-3 2-3 5s1 5 3 5 3-2 3-5-1-5-3-5zM14 19h4v1a2 2 0 0 1-4 0z"/></svg>Steps from pocket</button>
+            </div>
+            <p class="cap-out" id="capOut">Pick how to capture it. All three land in this same session.</p>
+          </div>
+          <div class="pad-b"></div>
+        </div>
+        <div class="homebar"></div>
+      </div></div></div>
+      <div class="try"><b>Try</b><span>Drag the weight</span><span>Log set 3</span><span>Skip the rest</span><span>Pick a cardio capture</span></div>
+      <ol class="notes">
+        <li><span><b>Ghost targets.</b> The next set arrives pre-filled with the engine's target. If you hit it, logging is one tap.</span></li>
+        <li><span><b>Load-weighted numerals.</b> The weight gets bolder and wider as it nears your estimated max. Drag it up or down and the type reacts, so you can feel how heavy a set is before reading the percentage.</span></li>
+        <li><span><b>Reps in reserve.</b> One tap records effort. Spotter uses it for next week's targets and to catch sets taken to failure.</span></li>
+        <li><span><b>Inline coaching.</b> One line under the set, written from your last set and last week's numbers. It never interrupts you with a popup.</span></li>
+        <li><span><b>Rest.</b> Logging starts the rest timer, which also runs on the lock screen, and shows what the set did to your estimated max.</span></li>
+        <li><span><b>Cardio in the same session.</b> The StairMaster finisher sits in the same timeline as the lifts, with three ways to capture it: Bluetooth pairing, a photo of the console, or steps counted from your pocket.</span></li>
+      </ol>
+    </figure>
+  </div>
+</div></section>
+
+<!-- ================= MARKET ================= -->
+<section class="band" id="market"><div class="wrap">
+  <p class="eyebrow">Research · November 2026</p>
+  <h2>Four camps, each solving one piece</h2>
+  <p class="sec-intro">The category has split. Loggers record well, prescribers tell you what to do, endurance platforms own GPS and social, and wearable coaches talk. In 2026 every camp started reaching into the others, but none of them holds the whole loop.</p>
+  <div class="camps">
+    <div class="pcard"><h3>Loggers</h3><span class="who">Strong · Hevy · MacroFactor Workouts · Alpha Progression</span>
+      <p><b>Nailed:</b> fast set entry, history, PRs, templates. Hevy Trainer (Feb 2026) and MacroFactor Workouts (Jan 2026) both added rule-based progression, and both say plainly that it isn't generative AI.</p>
+      <p class="miss"><b>Missing:</b> cardio is a manual afterthought, nobody checks the program you write yourself, and analytics are charts without a verdict. Strong reviews keep returning to watch-sync problems.</p></div>
+    <div class="pcard"><h3>Prescribers</h3><span class="who">Fitbod · RP Hypertrophy · Juggernaut</span>
+      <p><b>Nailed:</b> they tell you what to do next. Fitbod scores each muscle's recovery from 0 to 100%. RP adjusts next week's sets from your pump, soreness, workload and joint-pain ratings.</p>
+      <p class="miss"><b>Missing:</b> little explanation, custom programs are second-class, and you can't ask why a number changed.</p></div>
+    <div class="pcard"><h3>Endurance platforms</h3><span class="who">Strava · Runna · Garmin</span>
+      <p><b>Nailed:</b> GPS, routes, segments, the social graph. Strava rebuilt its strength log in May 2026 with muscle maps and rep tracking. Garmin watches count reps from the wrist.</p>
+      <p class="miss"><b>Missing:</b> set-level programming and progression. Wrist rep counting misses leg work, by Garmin's own manual.</p></div>
+    <div class="pcard"><h3>Wearable coaches</h3><span class="who">WHOOP · Google Health Coach · Apple Workout Buddy</span>
+      <p><b>Nailed:</b> readiness and conversation. WHOOP estimates muscular load from wrist motion. Google's Gemini-based coach left preview in May 2026. Workout Buddy talks you through strength and stair-stepper sessions.</p>
+      <p class="miss"><b>Missing:</b> they see your heart and wrist, not your set ledger, so the advice stays generic.</p></div>
+  </div>
+  <p class="gapline">Nobody combines a set-level ledger, all your cardio, a transparent engine, and an agent that edits the plan. <span>That combination is the product.</span></p>
+
+  <div class="tbl-wrap">
+    <table class="mx">
+      <thead><tr><th>Capability</th><th>Strong</th><th>Hevy</th><th>MacroFactor W.</th><th>Fitbod</th><th>RP Hyp.</th><th>Strava</th><th>WHOOP</th><th>Delt Arena</th></tr></thead>
+      <tbody>
+        <tr><th>Fast set-by-set strength log</th><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="p"><span class="dot h" role="img" aria-label="partial"></span></td><td class="p"><span class="dot h" role="img" aria-label="partial"></span></td><td class="us"><span class="dot f" role="img" aria-label="full"></span></td></tr>
+        <tr><th>Next-session progression targets</th><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="us"><span class="dot f" role="img" aria-label="full"></span></td></tr>
+        <tr><th>Weekly volume per muscle</th><td class="p"><span class="dot h" role="img" aria-label="partial"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="p"><span class="dot h" role="img" aria-label="partial"></span></td><td class="p"><span class="dot h" role="img" aria-label="partial"></span></td><td class="us"><span class="dot f" role="img" aria-label="full"></span></td></tr>
+        <tr><th>Warns when your own program is out of range</th><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="us"><span class="dot f" role="img" aria-label="full"></span></td></tr>
+        <tr><th>GPS cardio with routes</th><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="us"><span class="dot f" role="img" aria-label="full"></span></td></tr>
+        <tr><th>Gym cardio machines captured without typing</th><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="p"><span class="dot h" role="img" aria-label="partial"></span></td><td class="p"><span class="dot h" role="img" aria-label="partial"></span></td><td class="us"><span class="dot f" role="img" aria-label="full"></span></td></tr>
+        <tr><th>Conversational coach over your data</th><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="p"><span class="dot h" role="img" aria-label="partial"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="us"><span class="dot f" role="img" aria-label="full"></span></td></tr>
+        <tr><th>Pain or joint feedback changes the plan</th><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="p"><span class="dot h" role="img" aria-label="partial"></span></td><td class="y"><span class="dot f" role="img" aria-label="full"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="n"><span class="dot n" role="img" aria-label="not offered"></span></td><td class="us"><span class="dot f" role="img" aria-label="full"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine"><span class="dot f"></span>full · <span class="dot h"></span>partial, limited or new · <span class="dot n"></span>not offered. Compiled from public product pages, help centers and press coverage up to November 2026; check before quoting externally. The Delt Arena column is the plan, not a shipped product.</p>
+</div></section>
+
+<!-- ================= SHIFTS ================= -->
+<section class="band" id="shifts"><div class="wrap">
+  <p class="eyebrow">What changes for the user</p>
+  <h2>Six upgrades you can feel, each buildable today</h2>
+  <p class="sec-intro">Each row pairs a real annoyance with a fix and the reason the fix is practical now. Anything that needed a buzzword to explain it didn't make the list.</p>
+  <div class="tbl-wrap">
+    <table class="shifts">
+      <thead><tr><th>Problem today</th><th>What Delt Arena does</th><th>Why it's buildable now</th></tr></thead>
+      <tbody>
+        <tr><td>Logging means typing numbers between sets.</td><td>The next set is pre-filled with the engine's target. One tap confirms it; drag to adjust; say "same weight, nine reps"; double-tap on the watch.</td><td>The prefill is the engine's own output. Speech recognition runs on the phone.</td></tr>
+        <tr><td>Gym cardio gets typed in by hand, or not at all.</td><td>Pair the machine over Bluetooth, or photograph the console at the end and confirm the numbers it read.</td><td>FTMS is a published Bluetooth standard many treadmills, bikes and rowers speak. Reading a photographed console is a routine vision-model task.</td></tr>
+        <tr><td>Analytics show charts but never a conclusion.</td><td>Spotter writes a verdict, shows the sets behind it, and offers a fix you can apply.</td><td>Volume per muscle and antagonist ratios are arithmetic over a tagged exercise library.</td></tr>
+        <tr><td>Programs you write yourself go unchecked.</td><td>A program linter flags volume, balance, session length and cardio clashes while you build.</td><td>The linter runs rules over the same volume math, with thresholds set by goal.</td></tr>
+        <tr><td>AI coaches can invent numbers.</td><td>The engine computes every number. Spotter explains and proposes, and every figure links back to the sets it came from.</td><td>Tool-calling language models can be restricted to quoting tool outputs, and the UI can refuse any number that lacks a source.</td></tr>
+        <tr><td>Pain is invisible to the app.</td><td>Flag pain on a set. Spotter swaps the exercise, adds drills, checks in next session, and tells you when to see a professional.</td><td>Joint-stress tags on each exercise plus a scripted safety flow. No diagnosis needed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<!-- ================= SYSTEM ================= -->
+<section class="band" id="system"><div class="wrap">
+  <p class="eyebrow">The system</p>
+  <h2>One loop: capture, compute, coach, approve</h2>
+  <p class="sec-intro">Five parts, each with one job. The split between the engine and Spotter is the design decision everything else rests on.</p>
+  <div class="flow">
+    <div class="node"><span class="mono-l">Capture</span><b>Every input</b><p>Sets and reps, GPS, Bluetooth machines, console photos, watch and health data, voice.</p></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><span class="mono-l">Ledger</span><b>One timeline</b><p>Strength and cardio as events in a single history. Nothing is overwritten; edits are new events.</p></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node key"><span class="mono-l">Engine</span><b>The math</b><p>Volume per muscle, estimated maxes, progression, readiness, cardio load, the program linter. Deterministic and testable.</p></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><span class="mono-l">Spotter</span><b>The agent</b><p>Reads engine output, writes briefings, proposes plan diffs, answers questions, runs the safety flow.</p></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node"><span class="mono-l">Plan</span><b>Your program</b><p>Versioned like code. Every change has an author (you or Spotter) and a reason.</p></div>
+  </div>
+  <div class="loop">
+    <div><b>↺ The loop closes.</b> The approved plan becomes tomorrow's session, which feeds Capture again.</div>
+    <div><b>Arena reads the ledger.</b> Crews, weekly duels and share cards are built from the same events, so social never needs separate logging.</div>
+  </div>
+
+  <div class="trust">
+    <q>The engine computes. Spotter explains and proposes. You approve.</q>
+    <p>Language models are good at reading context and writing clearly, and unreliable at arithmetic over months of data. So Spotter never calculates. It calls engine tools, quotes their output, and turns findings into plan diffs that you accept or reject. Any number on screen without a source is a bug the UI refuses to render.</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>When Spotter speaks</h3>
+      <ul>
+        <li><b>Morning:</b> the verdict line and up to four cards.</li>
+        <li><b>After a session:</b> a debrief with PRs, misses and tomorrow's targets.</li>
+        <li><b>Sunday:</b> a weekly review with balance, cardio and adherence.</li>
+        <li><b>On events:</b> a PR, two missed sessions, a pain flag, a readiness drop.</li>
+        <li><b>When asked:</b> chat, with the same tools and limits.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What it can do</h3>
+      <ul>
+        <li>Read volume, estimated-max history, readiness and cardio load.</li>
+        <li>Propose a plan diff: add, cut or swap sets with reasons attached.</li>
+        <li>Swap exercises under constraints (equipment, joint stress, time).</li>
+        <li>Log a pain flag and schedule a check-in.</li>
+        <li>Schedule a deload when performance and readiness both drop.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What it won't do</h3>
+      <ul>
+        <li>Diagnose an injury or suggest medication.</li>
+        <li>Tell you to train through a red-flag symptom.</li>
+        <li>Change the plan without your approval.</li>
+        <li>Set calorie targets below a safe floor.</li>
+        <li>Quote a number the engine didn't produce.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:48px">
+    <div>
+      <h3>Engine details</h3>
+      <ul>
+        <li><b>Exercise library</b> tags each movement with muscles (primary 1.0, secondary 0.5), equipment, load step and joint-stress tags.</li>
+        <li><b>Hard sets</b> are sets that end within about 4 reps of failure. Weekly volume per muscle is the sum of fractional hard sets.</li>
+        <li><b>Estimated max</b> uses Epley with reps in reserve: weight × (1 + (reps + RIR) / 30).</li>
+        <li><b>Progression</b> is double progression with RIR. Hit the top of the rep range with reps to spare and the load rises by the smallest available step.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Personal ranges</h3>
+      <ul>
+        <li>Starting ranges come from goal and training age.</li>
+        <li>Volume research shows more weekly sets help, with diminishing returns, so ranges are bands instead of single numbers.</li>
+        <li>Like RP's feedback loop, Spotter moves each muscle's band using pump, soreness, performance and pain over a block.</li>
+        <li>Readiness (HRV, sleep, resting heart rate) can lower a day's targets. It never raises them.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Arena, the social layer</h3>
+      <ul>
+        <li><b>Crews:</b> small groups of training partners who see each other's sessions.</li>
+        <li><b>Weekly duels</b> scored on adherence: planned sessions hit, sets in range, cardio minutes. A beginner can beat an advanced lifter.</li>
+        <li><b>Route segments</b> for runs and rides, built from GPS like any endurance app.</li>
+        <li><b>Share cards</b> generated from the ledger: the ring, a PR, a week.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= PROGRAMS ================= -->
+<section class="band" id="program"><div class="wrap">
+  <p class="eyebrow">Onboarding and programs</p>
+  <h2>From first open to a program in about 90 seconds</h2>
+  <p class="sec-intro">Five short steps, each on one screen, and each answer has a visible effect on the program preview that builds beside it.</p>
+  <ol class="steps-ol">
+    <li><b>Goal</b>Lose fat, keep muscle, build muscle, bulk, get stronger, or lift-and-run hybrid.</li>
+    <li><b>Body</b>Height, weight, age and training age. Sex is optional and only used for energy estimates.</li>
+    <li><b>Week</b>Days per week, minutes per session, equipment, and the cardio you actually enjoy.</li>
+    <li><b>Limits</b>Injuries, exercises to avoid, joints that complain. These become joint-stress constraints.</li>
+    <li><b>Calibration</b>The first week logs at 2–3 reps in reserve so the engine learns your real maxes before it pushes.</li>
+  </ol>
+
+  <div class="tbl-wrap">
+    <table class="goal">
+      <thead><tr><th>Goal</th><th>Strength days</th><th>Sets / muscle / week</th><th>Rep focus</th><th>Cardio</th><th>Progression</th></tr></thead>
+      <tbody>
+        <tr><th>Lose fat</th><td>3–4</td><td>8–14</td><td>6–12</td><td>150+ min zone 2, daily step goal</td><td>Hold loads; stalls are expected</td></tr>
+        <tr><th>Keep muscle</th><td>2–3</td><td>4–8, kept heavy</td><td>5–10</td><td>By preference</td><td>Maintain intensity, cut volume</td></tr>
+        <tr><th>Build muscle</th><td>4–5</td><td>10–20</td><td>6–15</td><td>60–120 min zone 2</td><td>Double progression</td></tr>
+        <tr><th>Bulk</th><td>4–6</td><td>12–20+</td><td>6–15</td><td>60–90 min, for health</td><td>Push reps every session</td></tr>
+        <tr><th>Get stronger</th><td>3–5</td><td>6–12, main lifts first</td><td>1–6 main, 6–10 accessory</td><td>60–90 min</td><td>Top sets plus back-off sets</td></tr>
+        <tr><th>Hybrid</th><td>3–4 + 3 runs</td><td>8–14</td><td>6–12</td><td>Run plan by race goal</td><td>Hard legs and hard runs kept apart</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">Starting defaults, not rules. Spotter moves them per muscle as your responses come in.</p>
+
+  <h3 style="margin-top:56px">The program linter</h3>
+  <p class="sec-intro" style="font-size:16px">Write your own program and the linter reads it like code. These are real messages from the rules it runs, shown against an example of a quad-heavy custom split.</p>
+  <div class="lint">
+    <div class="lint-h"><span>my-ppl-v3 · 5 days · build muscle</span><span>2 over · 1 under · 1 balance · 1 clash · 1 info</span></div>
+    <div class="lint-row"><span class="sv s-over">Over</span><span class="msg2">Quads: 19 sets/week, above your 16 ceiling.</span><span class="why">Past the ceiling, recovery limits progress. Cut 3 sets or move one exercise to next week.</span></div>
+    <div class="lint-row"><span class="sv s-under">Under</span><span class="msg2">Hamstrings: 6 sets/week, below your 10 floor.</span><span class="why">Squats barely train hamstrings. Add a hip hinge and a leg curl.</span></div>
+    <div class="lint-row"><span class="sv s-clash">Balance</span><span class="msg2">Push : pull is 1.8 : 1 (limit 1.5 : 1).</span><span class="why">Add 4 pulling sets or drop 4 pressing sets.</span></div>
+    <div class="lint-row"><span class="sv s-over">Over</span><span class="msg2">Mon: 14 chest sets in one session.</span><span class="why">Each extra set in a session adds less than the one before. Move 6 sets to Thursday.</span></div>
+    <div class="lint-row"><span class="sv s-clash">Clash</span><span class="msg2">Heavy squats Mon 19:00, intervals Tue 07:00 (12 h apart).</span><span class="why">Expect a flat run. Swap the days or make Tuesday easy.</span></div>
+    <div class="lint-row"><span class="sv s-info">Info</span><span class="msg2">Thu: 96 min, 31 hard sets.</span><span class="why">The last third of a session this long tends to be junk volume. Trim accessories or split the day.</span></div>
+  </div>
+</div></section>
+
+<!-- ================= CAPTURE ================= -->
+<section class="band" id="capture"><div class="wrap">
+  <p class="eyebrow">Cardio capture</p>
+  <h2>A capture ladder for every kind of cardio</h2>
+  <p class="sec-intro">For each activity the app starts at the most automatic option available and steps down only when it has to. Typing is the last rung, never the first.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Activity</th><th>Automatic</th><th>Assisted</th><th>Fallback</th><th>Watch out for</th></tr></thead>
+      <tbody>
+        <tr><th>Outdoor run, walk, ride</th><td>One tap: GPS plus motion, auto-pause, splits, route</td><td>Watch workout via HealthKit or Health Connect</td><td>Manual distance and time</td><td>Phone GPS drifts under tree cover and between tall buildings</td></tr>
+        <tr><th>Treadmill</th><td>Bluetooth FTMS: speed, incline, distance live</td><td>GymKit machines where Apple allows it; photo of the console</td><td>Pocket pedometer</td><td>GPS is useless indoors. Third-party GymKit access isn't confirmed</td></tr>
+        <tr><th>StairMaster, stepmill</th><td>FTMS stair-climber data where the machine supports it</td><td>Photo of the console (time, floors, steps, level)</td><td>Steps from the phone in your pocket</td><td>Many gym climbers use their own Bluetooth protocols. A barometer can't count floors on stairs that never climb</td></tr>
+        <tr><th>Bike, rower, elliptical</th><td>FTMS: power, cadence, strokes</td><td>Photo of the console</td><td>Manual</td><td>Brand support varies, so test each machine</td></tr>
+        <tr><th>Pool swim</th><td>Watch: laps, strokes, SWOLF via health data</td><td>—</td><td>Manual laps</td><td>A phone can't track swimming</td></tr>
+        <tr><th>Classes, sport</th><td>Watch or earbud heart rate turned into load</td><td>—</td><td>Manual duration and effort</td><td>No sets to count, so load comes from heart rate only</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<!-- ================= FEASIBILITY ================= -->
+<section class="band" id="feasibility"><div class="wrap">
+  <p class="eyebrow">Feasibility</p>
+  <h2>What's easy, what's hard, what's a bet</h2>
+  <p class="sec-intro">Most of the product sits on standard platform APIs and arithmetic. The hard parts are kept out of the first release.</p>
+  <div class="feas">
+    <div class="pcard"><h3>Ship in v1 <span>standard APIs</span></h3><ul>
+      <li>Set logging with ghost targets, rest timer, Live Activity</li>
+      <li>GPS runs, walks and rides with auto-pause</li>
+      <li>Health import: heart rate, HRV, sleep, watch swims</li>
+      <li>Phone pedometer steps for indoor cardio</li>
+      <li>Volume per muscle, balance ratios, the program linter</li>
+      <li>Estimated maxes, PRs, double progression</li>
+      <li>Onboarding to program generator (rules)</li>
+      <li>Spotter briefings and plan diffs, with tools over the engine</li>
+      <li>Console photo capture with a vision model</li>
+      <li>Pain flags with exercise swaps</li>
+    </ul></div>
+    <div class="pcard"><h3>Next <span>known path, real work</span></h3><ul>
+      <li><b>Bluetooth FTMS pairing.</b> Support varies by brand and stair climbers are patchy.</li>
+      <li><b>Watch apps</b> with double-tap logging (Apple Watch, Wear OS)</li>
+      <li><b>Voice logging</b> with a small grammar for weights and reps</li>
+      <li><b>Readiness-based targets</b> from HRV and sleep</li>
+      <li><b>Arena:</b> crews, duels, share cards</li>
+      <li><b>Widgets</b> and lock-screen glances</li>
+    </ul></div>
+    <div class="pcard"><h3>Bets <span>research first</span></h3><ul>
+      <li><b>Camera form and bar-speed tracking</b></li>
+      <li><b>Automatic rep counting.</b> Wrist sensors miss leg work.</li>
+      <li><b>GymKit.</b> Apple controls access, and third-party use isn't confirmed.</li>
+      <li><b>Verified gym leaderboards.</b> Hard to keep honest.</li>
+      <li><b>Nutrition loop</b> tied to training load</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- ================= DESIGN LANGUAGE ================= -->
+<section class="band" id="language"><div class="wrap">
+  <p class="eyebrow">Design language</p>
+  <h2>Thermal: your body as a heat map</h2>
+  <p class="sec-intro">One idea runs through the whole interface. Muscles you've neglected read cold, muscles in range glow like embers, and overworked ones turn white-hot. Anyone who has seen a thermal camera gets it without a legend.</p>
+  <div class="lang">
+    <div class="spec">
+      <span class="ml">Color · data only</span>
+      <div class="ramp">
+        <div><i style="background:var(--t-cold)"></i><b>Cold</b><span>Well under range</span></div>
+        <div><i style="background:var(--t-cool)"></i><b>Cool</b><span>Just under</span></div>
+        <div><i style="background:var(--t-zone)"></i><b>Ember</b><span>In range</span></div>
+        <div><i style="background:var(--t-high)"></i><b>High</b><span>Top of range</span></div>
+        <div><i style="background:var(--t-hot);box-shadow:0 0 18px rgba(255,238,192,.5)"></i><b>Hot</b><span>Past recovery</span></div>
+      </div>
+      <div class="chalkrow"><i></i><span><b>Chalk</b> is the only action color, named for the chalk on a lifter's hands. Buttons never compete with data for attention.</span></div>
+    </div>
+    <div class="spec">
+      <span class="ml">Load-weighted numerals · drag the slider</span>
+      <div class="spec-num"><span class="big" id="specBig">80</span><span class="u" id="specU">kg · 76% of max</span></div>
+      <input type="range" id="specRange" min="40" max="100" value="76" aria-label="Percent of estimated max">
+      <div class="spec-row"><span>40% · warm-up</span><span>100% · a true max</span></div>
+      <div class="typeroles">
+        <div><span class="r1">Archivo</span><span>Numerals and headlines. Width and weight axes carry load.</span></div>
+        <div><span class="r2">Geist</span><span>Interface text and Spotter's voice.</span></div>
+        <div><span class="r3">Geist Mono</span><span>Labels, diffs, the math.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="rules">
+    <div><b>Readable at arm's length</b><p>Weights and reps are the largest things on screen. Numbers hold at least 7 : 1 contrast for bright gym lighting.</p></div>
+    <div><b>Sized for sweaty thumbs</b><p>Touch targets are at least 48 px, and the primary action sits in the bottom 40% of the screen.</p></div>
+    <div><b>Three seconds per set</b><p>Logging a set that hits its target takes one tap. Every extra tap in the session flow has to justify itself.</p></div>
+    <div><b>Motion follows data</b><p>Things move only when your data changes: a wedge warming up, a number gaining weight. Nothing decorative loops.</p></div>
+    <div><b>Spotter's voice</b><p>Numbers first, plain words, short sentences. It says what it doesn't know and never cheers for no reason.</p></div>
+    <div><b>Night and day themes</b><p>The dark theme shown here is the default. A light theme uses the same thermal scale on titanium grey for bright outdoor runs.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="band" id="roadmap"><div class="wrap">
+  <p class="eyebrow">Build order</p>
+  <h2>Four phases, then the decisions only you can make</h2>
+  <div class="phases">
+    <div class="pcard"><span class="mono-l">Phase 1</span><h3>Core loop</h3><ul><li>Onboarding and program generator</li><li>Session logger with ghost targets</li><li>Rest timer and Live Activity</li><li>Volume engine and linter</li><li>GPS cardio and health import</li></ul><p style="font-size:13px;color:var(--ink-3)">Done when the median time to log a set is under 3 seconds.</p></div>
+    <div class="pcard"><span class="mono-l">Phase 2</span><h3>Spotter</h3><ul><li>Morning verdict and briefing cards</li><li>Plan diffs with approval</li><li>Pain flow and check-ins</li><li>Chat and weekly review</li></ul><p style="font-size:13px;color:var(--ink-3)">Done when most diffs get applied instead of dismissed.</p></div>
+    <div class="pcard"><span class="mono-l">Phase 3</span><h3>Capture everywhere</h3><ul><li>Console photo capture</li><li>Bluetooth FTMS pairing</li><li>Watch apps</li><li>Voice logging</li></ul><p style="font-size:13px;color:var(--ink-3)">Done when most gym cardio arrives without typing.</p></div>
+    <div class="pcard"><span class="mono-l">Phase 4</span><h3>Arena</h3><ul><li>Crews</li><li>Weekly adherence duels</li><li>Route segments</li><li>Share cards</li></ul><p style="font-size:13px;color:var(--ink-3)">Done when users bring in training partners on their own.</p></div>
+  </div>
+
+  <div class="qs">
+    <div><b>Native iOS first, or cross-platform from day one?</b><p>Live Activities, HealthKit, watch apps and Bluetooth all favor native Swift. Cross-platform reaches Android sooner but makes the session screen harder to polish. I'd go native iOS first.</p></div>
+    <div><b>Is nutrition in scope?</b><p>Fat-loss and bulking goals lean on calories. Options are a light built-in tracker, or reading from an existing app through health data.</p></div>
+    <div><b>How should Arena keep score?</b><p>Adherence scoring is fair across levels and hard to cheat. Performance scoring is more exciting and needs verification.</p></div>
+    <div><b>What's the name?</b><p>"Delt Arena" as the product, or "Delt" as the app with Arena as its social tab.</p></div>
+    <div><b>How does it make money?</b><p>A free logger with a paid Spotter tier is the clearest split, since the agent is where the running cost lives.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+  <p class="eyebrow">Sources</p>
+  <h2 style="font-size:clamp(22px,2.6vw,28px)">Where the research came from</h2>
+  <ul class="src">
+    <li><a href="https://help.hevyapp.com/hc/en-us/articles/38385724273047-Hevy-Trainer-Explained-How-It-Builds-Your-Workout-Program" target="_blank" rel="noopener">Hevy help center: Hevy Trainer explained</a></li>
+    <li><a href="https://macrofactor.com/workouts/" target="_blank" rel="noopener">MacroFactor Workouts product page</a> and <a href="https://macrofactor.com/mm-jan-2026/" target="_blank" rel="noopener">January 2026 launch notes</a></li>
+    <li><a href="https://9to5mac.com/2026/05/21/strava-adds-dedicated-strength-training-support-for-sets-reps-weight-and-muscle-groups/" target="_blank" rel="noopener">9to5Mac: Strava adds dedicated strength training (May 2026)</a></li>
+    <li><a href="https://the5krunner.com/2026/05/21/strava-strength-training/" target="_blank" rel="noopener">the5krunner: Strava strength training</a></li>
+    <li><a href="https://www.whoop.com/us/en/thelocker/the-research-and-development-behind-strength-trainer/" target="_blank" rel="noopener">WHOOP: research behind Strength Trainer</a></li>
+    <li><a href="https://the5krunner.com/2026/02/28/new-whoop-strength-trainer-update/" target="_blank" rel="noopener">the5krunner: WHOOP passive MSK update</a></li>
+    <li><a href="https://help.fitbod.me/hc/en-us/articles/360006269014-Muscle-Recovery" target="_blank" rel="noopener">Fitbod help: muscle recovery</a></li>
+    <li><a href="https://help.rpstrength.com/hc/en-us/articles/32600173777815-How-does-the-app-determine-when-to-add-weight-reps-and-sets" target="_blank" rel="noopener">RP help: how the app adds weight, reps and sets</a></li>
+    <li><a href="https://blog.google/products/fitbit/personal-health-coach-public-preview/" target="_blank" rel="noopener">Google: Fitbit personal health coach preview</a></li>
+    <li><a href="https://androidauthority.com/google-health-app-coach-rebrand-3664205/" target="_blank" rel="noopener">Android Authority: Google Health Coach rebrand</a></li>
+    <li><a href="https://www.macrumors.com/2026/06/09/apple-expands-gymkit-to-iphone-and-airpods-pro-3/" target="_blank" rel="noopener">MacRumors: GymKit comes to iPhone and AirPods Pro 3</a></li>
+    <li><a href="https://engadget.com/2252843/ios-27-iphone-airpods-gymkit-compatibility-explained/" target="_blank" rel="noopener">Engadget: iOS 27 GymKit explained</a></li>
+    <li><a href="https://www.dcrainmaker.com/2025/07/apple-watchos-26-workout-beta-real-world.html" target="_blank" rel="noopener">DC Rainmaker: watchOS 26 Workout Buddy</a></li>
+    <li><a href="https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-7C8D56F5-E9F5-4825-9F66-3CC9124B2979.html" target="_blank" rel="noopener">Garmin manual: recording strength training</a></li>
+    <li><a href="https://www.fitscope.com/blog/bluetooth-ftms-integration-for-fitness-apps" target="_blank" rel="noopener">Fitscope: Bluetooth FTMS for fitness apps</a></li>
+    <li><a href="https://abscreations.netlify.app/apps/ftms/climber" target="_blank" rel="noopener">FTMS stair-climber support notes</a></li>
+    <li><a href="https://sportrxiv.org/index.php/server/preprint/view/460" target="_blank" rel="noopener">Pelland et al.: resistance training dose-response (preprint)</a></li>
+    <li><a href="https://justuseapp.com/en/app/464254577/strong-workout-tracker-gym-log/reviews" target="_blank" rel="noopener">Strong user reviews (aggregated)</a></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">Delt Arena design direction 0.1 · prepared 22 Nov 2026. All workout data in the prototypes is illustrative.</div></footer>
+
+<script>
+(()=>{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- phone scaling ---------- */
+const fits=[...document.querySelectorAll('.phone-fit')];
+function fit(){fits.forEach(f=>{const s=Math.min(1,f.clientWidth/415);f.style.setProperty('--s',s.toFixed(4));});}
+fit(); if(window.ResizeObserver){new ResizeObserver(fit).observe(document.documentElement);} addEventListener('resize',fit);
+
+/* ---------- shared ---------- */
+const COL={cold:'#5468FF',cool:'#9B74FF',zone:'#FF7A3D',high:'#FFB547',hot:'#FFEEC0'};
+const $=id=>document.getElementById(id);
+const fmt=w=>String(+(+w).toFixed(2));
+
+/* =============== SCREEN A =============== */
+const MUS=[
+ {k:'rdelt',l:'R.DELT',n:'Rear delts',v:6,min:8,max:14},
+ {k:'uback',l:'U.BACK',n:'Upper back',v:12,min:10,max:18},
+ {k:'lats',l:'LATS',n:'Lats',v:11,min:10,max:16},
+ {k:'bi',l:'BICEPS',n:'Biceps',v:9,min:8,max:14},
+ {k:'lback',l:'L.BACK',n:'Lower back',v:5,min:3,max:8},
+ {k:'hams',l:'HAMS',n:'Hamstrings',v:6,min:10,max:16},
+ {k:'quads',l:'QUADS',n:'Quads',v:19,min:10,max:16},
+ {k:'abs',l:'ABS',n:'Abs',v:7,min:6,max:12},
+ {k:'tri',l:'TRICEPS',n:'Triceps',v:10,min:8,max:14},
+ {k:'sdelt',l:'S.DELT',n:'Side delts',v:12,min:10,max:20},
+ {k:'chest',l:'CHEST',n:'Chest',v:14,min:10,max:18},
+ {k:'fdelt',l:'F.DELT',n:'Front delts',v:8,min:6,max:12},
+];
+const NS='http://www.w3.org/2000/svg', CX=160, CY=160, RIN=56, ROUT=126;
+const ring=$('ring');
+const pt=(r,d)=>{const a=d*Math.PI/180;return[CX+r*Math.sin(a),CY-r*Math.cos(a)];};
+function sector(r0,r1,a0,a1){const[x1,y1]=pt(r1,a0),[x2,y2]=pt(r1,a1),[x3,y3]=pt(r0,a1),[x4,y4]=pt(r0,a0);return`M${x1.toFixed(2)} ${y1.toFixed(2)}A${r1} ${r1} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}L${x3.toFixed(2)} ${y3.toFixed(2)}A${r0} ${r0} 0 0 0 ${x4.toFixed(2)} ${y4.toFixed(2)}Z`;}
+function arc(r,a0,a1){const[x1,y1]=pt(r,a0),[x2,y2]=pt(r,a1);return`M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;}
+const rOf=(v,max)=>RIN+(ROUT-RIN)*Math.min(v/max,1.3)/1.3;
+function status(m){if(m.v<.75*m.min)return'cold';if(m.v<m.min)return'cool';if(m.v<=m.max)return'zone';if(m.v<=1.12*m.max)return'high';return'hot';}
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+
+const defs=el('defs',{},ring);
+for(const s in COL){const g=el('radialGradient',{id:'g-'+s,gradientUnits:'userSpaceOnUse',cx:CX,cy:CY,r:ROUT},defs);el('stop',{offset:'.42','stop-color':COL[s],'stop-opacity':'.06'},g);el('stop',{offset:'1','stop-color':COL[s],'stop-opacity':'.92'},g);}
+const fl=el('filter',{id:'glow',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);el('feGaussianBlur',{stdDeviation:'3.5',result:'b'},fl);const mg=el('feMerge',{},fl);el('feMergeNode',{in:'b'},mg);el('feMergeNode',{in:'SourceGraphic'},mg);
+el('circle',{cx:CX,cy:CY,r:RIN-6,fill:'none',stroke:'rgba(255,255,255,.07)','stroke-width':'1'},ring);
+const segEls=MUS.map((m,i)=>{
+  const a0=i*30+1.4,a1=(i+1)*30-1.4,mid=i*30+15;
+  const g=el('g',{class:'seg',tabindex:'0',role:'button','aria-label':m.n},ring);
+  el('path',{d:sector(RIN,ROUT,a0,a1),fill:'rgba(255,255,255,.03)'},g);
+  const band=el('path',{d:sector(rOf(m.min,m.max),rOf(m.max,m.max),a0,a1),fill:'rgba(255,255,255,.05)',stroke:'rgba(255,255,255,.22)','stroke-width':'.6','stroke-dasharray':'2 2'},g);
+  const val=el('path',{},g);
+  const cap=el('path',{fill:'none','stroke-width':'2.4','stroke-linecap':'round'},g);
+  const[lx,ly]=pt(143,mid);
+  const lbl=el('text',{x:lx.toFixed(1),y:ly.toFixed(1),class:'lbl','text-anchor':'middle','dominant-baseline':'middle'},g);lbl.textContent=m.l;
+  g.addEventListener('click',()=>select(i));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}});
+  return{g,band,val,cap,lbl,a0,a1};
+});
+const rcTop=el('text',{x:CX,y:CY-24,class:'rc-top','text-anchor':'middle'},ring);
+const rcBig=el('text',{x:CX,y:CY+13,class:'rc-big','text-anchor':'middle'},ring);
+const rcSub=el('text',{x:CX,y:CY+30,class:'rc-sub','text-anchor':'middle'},ring);
+const hit=el('circle',{cx:CX,cy:CY,r:RIN-8,fill:'transparent',style:'cursor:pointer'},ring);hit.addEventListener('click',()=>select(-1));
+let sel=-1;
+function score(){let d=0;MUS.forEach(m=>{if(m.v<m.min)d+=(m.min-m.v)/m.min;else if(m.v>m.max)d+=(m.v-m.max)/m.max;});return Math.round(100-43*d);}
+function drawRing(){
+  MUS.forEach((m,i)=>{const s=status(m),e=segEls[i],r=rOf(m.v,m.max);
+    e.val.setAttribute('d',sector(RIN,r,e.a0,e.a1));e.val.setAttribute('fill',`url(#g-${s})`);
+    e.cap.setAttribute('d',arc(r,e.a0+.6,e.a1-.6));e.cap.setAttribute('stroke',COL[s]);
+    if(s==='hot')e.cap.setAttribute('filter','url(#glow)');else e.cap.removeAttribute('filter');
+    e.lbl.style.fill=(s==='zone'||s==='high')?'':COL[s];
+    e.g.setAttribute('aria-label',`${m.n}: ${Math.round(m.v)} hard sets, range ${m.min} to ${m.max}`);
+  });
+  if(sel<0){rcTop.textContent='BALANCE';rcBig.textContent=score();rcSub.textContent='OF 100';rcBig.style.fill='';}
+  else{const m=MUS[sel],s=status(m);rcTop.textContent=m.n.toUpperCase();rcBig.textContent=Math.round(m.v);rcSub.textContent=`SETS · RANGE ${m.min}–${m.max}`;rcBig.style.fill=COL[s];}
+}
+function select(i){sel=(i===sel)?-1:i;ring.classList.toggle('focus',sel>=0);segEls.forEach((e,j)=>e.g.classList.toggle('sel',j===sel));drawRing();}
+drawRing();
+
+/* compare bars */
+const cmp=$('cmp');
+function drawCmp(){
+  const sc=v=>(Math.min(v,24)/24*100).toFixed(1)+'%';
+  cmp.innerHTML=['hams','quads'].map(k=>{const m=MUS.find(x=>x.k===k),s=status(m);
+    return`<div class="cmp-row"><span>${k==='hams'?'HAMS':'QUADS'}</span><span class="track"><span class="band" style="left:${sc(m.min)};width:calc(${sc(m.max)} - ${sc(m.min)})"></span><span class="fill" style="width:${sc(m.v)};background:${COL[s]}"></span></span><span class="v">${Math.round(m.v)}</span></div>`;}).join('');
+}
+drawCmp();
+
+/* apply plan diff */
+let applied=false;
+const ORIG={hams:6,quads:19},NEW={hams:11,quads:16};
+function tween(to,ms){const from={hams:MUS[5].v,quads:MUS[6].v};const t0=performance.now();
+  function step(t){const p=RM?1:Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);MUS[5].v=from.hams+(to.hams-from.hams)*e;MUS[6].v=from.quads+(to.quads-from.quads)*e;drawRing();if(p<1)requestAnimationFrame(step);else{drawRing();drawCmp();}}
+  requestAnimationFrame(step);}
+$('applyBtn').addEventListener('click',()=>{
+  applied=!applied;const b=$('applyBtn');
+  if(applied){tween(NEW,1100);b.textContent='Undo';b.className='btn ghost';
+    $('balSev').textContent='Applied';$('balSev').className='sev zone';
+    $('balTitle').textContent='Tuesday is rebalanced';
+    $('balBody').innerHTML='Hamstrings move to <b>11 sets</b> and quads to <b>16</b>. The ratio drops to <b>1.45 : 1</b>, inside your limit. Spotter will check how your hamstrings recover on Thursday.';
+    $('verdict').innerHTML='Recovered and ready. <span class="soft">Tuesday now brings your <span class="c-zone">hamstrings</span> back into range.</span>';
+  }else{tween(ORIG,700);b.textContent='Apply to Tuesday';b.className='btn chalk';
+    $('balSev').textContent='Cold';$('balSev').className='sev cold';
+    $('balTitle').textContent='Hamstrings are running cold';
+    $('balBody').innerHTML='<b>6 hard sets</b> this week against a 10–16 range, while quads sit at <b>19</b>. That\'s a <b>3.2 : 1</b> quad-to-ham ratio, and your plan allows 1.5 : 1.';
+    $('verdict').innerHTML='Recovered and ready. <span class="soft">Your <span class="c-cold">hamstrings</span> are this week\'s weak link.</span>';
+  }
+  setTimeout(drawCmp,RM?0:1150);
+});
+$('mathBtn').addEventListener('click',e=>{const m=$('math');m.hidden=!m.hidden;e.currentTarget.setAttribute('aria-expanded',String(!m.hidden));e.currentTarget.textContent=m.hidden?'Show the math':'Hide the math';});
+
+/* pain check-in */
+const PAIN=[
+ 'Good. Landmine press stays for one more week, then Spotter reintroduces overhead press at 80% of your old load.',
+ 'About the same as Thursday. Keep today\'s swap and the drills. Spotter will ask again on Tuesday.',
+ 'Worse than Thursday. Spotter has removed pressing above chest height today and lowered incline press by 10%. If it\'s still 4 or more in a week, get it assessed.',
+ 'That\'s high. Skip pressing today; Spotter has moved you to lower-body accessories. Please get this looked at before you press again.'];
+$('painSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  [...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  const r=$('painReply');r.hidden=false;r.querySelector('span').textContent=PAIN[+b.dataset.p];});
+
+/* ask sheet */
+const sheet=$('sheet'),msgs=$('msgs');
+const SAFE='<div class="safety"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span>Not medical advice. See a physio or doctor if pain is sharp, worsening, wakes you at night, or comes with numbness or weakness.</span></div>';
+const REPLY={
+ front:{me:'Front of the shoulder, at the bottom of the press.',sp:'Thanks. Front-of-shoulder pain at the bottom of a press is common, and the usual first step is to shorten the range and change the angle.<ul><li><b>Today:</b> stop the dumbbells a few centimetres above your chest, elbows about 45° from your body.</li><li><b>Still above 3/10?</b> Swap to a neutral-grip floor press.</li><li><b>Warm-up, 6 min:</b> band external rotation 2 × 15, scap push-ups 2 × 10, wall slides 2 × 10.</li></ul>I\'ve logged this on your left shoulder and will check in at your next push session.<br><button class="btn chalk">Apply today\'s changes</button>'},
+ top:{me:'Top of the shoulder, when my arms go overhead.',sp:'Pain on top of the shoulder with your arms overhead is a good reason to pause overhead work for now.<ul><li><b>Today:</b> no overhead pressing. Landmine press stays.</li><li><b>Lateral raises:</b> stop at shoulder height.</li><li><b>Drills:</b> wall slides 2 × 10, band pull-aparts 2 × 15.</li></ul>I\'ll check in after Tuesday\'s session.<br><button class="btn chalk">Apply today\'s changes</button>'},
+ back:{me:'Back of the shoulder, while lowering.',sp:'That one is less typical on presses, so let\'s watch it closely.<ul><li><b>Today:</b> lower in 2 seconds and cut the range slightly.</li><li><b>Drills:</b> side-lying external rotation 2 × 12, band pull-aparts 2 × 15.</li><li>If it shows up on rows or pulldowns too, tell me.</li></ul><button class="btn chalk">Apply today\'s changes</button>'}
+};
+$('askOpen').addEventListener('click',()=>{sheet.hidden=false;});
+sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))sheet.hidden=true;});
+$('replies').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const R=REPLY[b.dataset.r];
+  const me=document.createElement('div');me.className='msg me';me.textContent=R.me;msgs.appendChild(me);
+  $('replies').hidden=true;
+  setTimeout(()=>{const sp=document.createElement('div');sp.className='msg sp';sp.innerHTML=R.sp+SAFE;msgs.appendChild(sp);msgs.scrollTop=msgs.scrollHeight;
+    sp.querySelector('.btn').addEventListener('click',ev=>{ev.currentTarget.textContent='Applied to today';ev.currentTarget.className='btn done';});},RM?0:500);
+  msgs.scrollTop=msgs.scrollHeight;});
+$('startBtn').addEventListener('click',()=>{const b=document.getElementById('scrB');b.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});});
+
+/* =============== SCREEN B =============== */
+const EX=[
+ {name:'Barbell bench press',tags:['Chest','Front delt','Triceps'],mus:{chest:1,fdelt:.5,tri:.5},unit:'kg',step:2.5,w:80,r:8,range:[6,8],rirT:'1–2',total:4,log:[{w:80,r:8,rir:2},{w:80,r:8,rir:1},{w:80,r:7,rir:1},{w:80,r:7,rir:1}],best:101,last:[],restS:150},
+ {name:'Chest-supported row',tags:['Upper back','Lats','Rear delt','Biceps'],mus:{uback:1,lats:.5,rdelt:.5,bi:.5},unit:'kg / hand',step:2.5,w:27.5,r:12,range:[10,12],rirT:'1–2',total:4,log:[{w:27.5,r:12,rir:1},{w:27.5,r:12,rir:1},{w:27.5,r:11,rir:1},{w:27.5,r:11,rir:0}],best:39,last:[],restS:120},
+ {name:'Incline dumbbell press',tags:['Chest · upper','Front delt','Triceps'],mus:{chest:1,fdelt:.5,tri:.5},unit:'kg / hand',step:2.5,w:32.5,r:8,range:[8,10],rirT:'1–2',total:3,log:[{w:32.5,r:9,rir:2},{w:32.5,r:8,rir:1}],best:43.0,last:['30 × 12','30 × 12','30 × 11'],restS:120},
+ {name:'Cable lateral raise',tags:['Side delt'],mus:{sdelt:1},unit:'kg',step:1.25,w:10,r:12,range:[12,15],rirT:'0–2',total:3,log:[],best:15,last:['10 × 14','10 × 13','10 × 12'],restS:75},
+ {name:'Overhead cable triceps extension',tags:['Triceps · long head'],mus:{tri:1},unit:'kg',step:2.5,w:25,r:10,range:[10,12],rirT:'1–2',total:3,log:[],best:32.3,last:['22.5 × 12','22.5 × 12','22.5 × 11'],restS:90},
+ {name:'Lat pulldown',tags:['Lats','Biceps','Upper back'],mus:{lats:1,bi:.5,uback:.5},unit:'kg',step:2.5,w:60,r:10,range:[10,12],rirT:'1–2',total:3,log:[],best:84.3,last:['57.5 × 12','57.5 × 11','57.5 × 10'],restS:120},
+];
+const LOADM=[['chest','Chest'],['fdelt','Front delt'],['tri','Triceps'],['sdelt','Side delt'],['uback','Upper back'],['lats','Lats'],['rdelt','Rear delt'],['bi','Biceps']];
+let cur=2,rir=1,phase='work',restLeft=0,restTotal=0;
+const t0=Date.now()-(34*60+12)*1000;let hr=128;
+
+function e1(s){return s.w*(1+(s.r+s.rir)/30);}
+function preNudge(ex){const n=ex.log.length;
+  if(n===0)return`Last week ${ex.last[0]}. Today's target is ${fmt(ex.w)} × ${ex.range[0]}–${ex.range[1]} with ${ex.rirT} in reserve.`;
+  const p=ex.log[n-1];
+  if(p.r<ex.range[0])return`Set ${n} fell under ${ex.range[0]} reps. Drop to ${fmt(p.w-ex.step)} so this set stays productive.`;
+  if(p.rir===0)return`Set ${n} went to failure. Hold ${fmt(p.w)} and stop with one rep left.`;
+  if(p.r>=ex.range[1]&&p.rir>=2)return`Set ${n} was easy at ${p.r} reps. Try ${fmt(p.w+ex.step)} for this one.`;
+  return`Set ${n}: ${p.r} reps with ${p.rir} left. Hold ${fmt(p.w)} and own all ${Math.max(ex.range[0],Math.min(p.r,ex.range[1]))}.`;}
+function postNudge(ex,s){
+  if(s.r>ex.range[1]||(s.r>=ex.range[1]&&s.rir>=1))return`Top of the range with reps to spare. Next session starts at ${fmt(s.w+ex.step)} kg.`;
+  if(s.r<ex.range[0])return`Under the ${ex.range[0]}-rep floor. The next set drops to ${fmt(s.w-ex.step)} kg.`;
+  if(s.rir===0)return`In range, but to failure. Fine once. Next week Spotter keeps this load and asks for one rep left.`;
+  return`In range. Next week: same load, chase one more rep.`;}
+
+function renderProg(){$('bProg').innerHTML=EX.map((x,i)=>{const f=i<cur?1:i===cur?x.log.length/x.total:0;return`<i class="${i===cur?'cur':''}"><b style="width:${(f*100).toFixed(0)}%"></b></i>`;}).join('')+'<i class="pfin"></i>';}
+function renderEx(){const ex=EX[Math.min(cur,EX.length-1)],done=cur>=EX.length;
+  $('bMeta').textContent=done?'All lifts logged':`Lift ${cur+1} of ${EX.length} · set ${Math.min(ex.log.length+1,ex.total)} of ${ex.total}`;
+  $('bName').textContent=ex.name;
+  $('bTags').innerHTML=ex.tags.map(t=>`<span>${t}</span>`).join('')+`<span class="tgt">${ex.range[0]}–${ex.range[1]} reps · ${ex.rirT} in reserve</span>`;
+  let h='';for(let i=0;i<ex.total;i++){const L=ex.last[i]?`last ${ex.last[i]}`:'';
+    if(i<ex.log.length){const s=ex.log[i];h+=`<li class="done"><span class="sn">${i+1}</span><span class="sv">${fmt(s.w)}<i>×</i>${s.r}</span><span class="sr">${s.rir===3?'3+':s.rir} left</span><span class="sl">${L}</span><span class="sc"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="#0A0B0D" stroke-width="2" fill="none"/></svg></span></li>`;}
+    else if(i===ex.log.length&&!done){h+=`<li class="cur"><span class="sn">${i+1}</span><span class="sv">${fmt(ex.w)}<i>×</i>${ex.r}</span><span class="sr">now</span><span class="sl">${L}</span><span class="sc"></span></li>`;}
+    else{h+=`<li class="todo"><span class="sn">${i+1}</span><span class="sv">${fmt(ex.w)}<i>×</i>${ex.range[0]}</span><span class="sr"></span><span class="sl">${L}</span><span class="sc"></span></li>`;}}
+  $('bSets').innerHTML=h;}
+function renderInput(){if(cur>=EX.length)return;const ex=EX[cur];
+  const pct=ex.w/ex.best,c=Math.max(.45,Math.min(.97,pct)),k=(c-.45)/.52;
+  const wv=$('wVal');wv.textContent=fmt(ex.w);wv.style.fontWeight=Math.round(280+k*640);wv.style.fontStretch=(90+k*30).toFixed(0)+'%';
+  const len=fmt(ex.w).length;wv.style.fontSize=(len>=5?50:len===4?62:66)+'px';
+  $('wLbl').textContent=`${ex.unit} · ${Math.round(pct*100)}% of est. max`;
+  const rv=$('rVal');rv.textContent=ex.r;rv.style.fontWeight=560;rv.style.fontStretch='100%';
+  $('rLbl').textContent=`reps · target ${ex.range[0]}–${ex.range[1]}`;
+  $('nvW').setAttribute('aria-valuenow',ex.w);$('nvW').setAttribute('aria-valuetext',`${fmt(ex.w)} ${ex.unit}`);
+  $('nvR').setAttribute('aria-valuenow',ex.r);
+  [...$('rirSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===rir)));
+  $('nudge').querySelector('span').textContent=preNudge(ex);
+  $('logBtn').innerHTML=`Log set ${ex.log.length+1} <span>${fmt(ex.w)} × ${ex.r}</span>`;}
+function renderLoad(){const plan={},done={};
+  EX.forEach(x=>{for(const m in x.mus){plan[m]=(plan[m]||0)+x.total*x.mus[m];done[m]=(done[m]||0)+x.log.length*x.mus[m];}});
+  $('bLoad').innerHTML=LOADM.map(([k,n])=>{const p=plan[k]||0,d=done[k]||0,f=p?Math.min(1,d/p):0;
+    return`<div class="ld${f>=1?' full':''}"><span>${n}</span><b>${fmt(d)} / ${fmt(p)}</b><i><u style="width:${(f*100).toFixed(0)}%"></u></i></div>`;}).join('');}
+function renderNext(){$('bNext').innerHTML=EX.map((x,i)=>i<=cur&&i<EX.length?'':`<li><span class="ni">${i+1}</span><span class="nn">${x.name}</span><span class="np">${x.total} × ${x.range[0]}–${x.range[1]}</span><span class="nd">${fmt(x.w)} ${x.unit} · last ${x.last[0]}</span></li>`).join('')||'<li class="ok"><span class="ni">✓</span><span class="nn">All lifts done</span><span class="np"></span></li>';}
+function renderAll(){renderProg();renderEx();renderInput();renderLoad();renderNext();
+  const done=cur>=EX.length;$('bWork').hidden=done||phase==='rest';$('bRest').hidden=phase!=='rest';$('bDone').hidden=!done||phase==='rest';
+  if(done){$('doneSets').textContent=EX.reduce((a,x)=>a+x.log.length,0);}}
+
+function bump(k,n){const ex=EX[cur];if(!ex)return;
+  if(k==='w')ex.w=Math.max(ex.step,+(ex.w+n*ex.step).toFixed(2));else ex.r=Math.max(1,Math.min(30,ex.r+n));
+  renderInput();renderEx();}
+document.querySelectorAll('#bWork .steps button').forEach(b=>b.addEventListener('click',()=>bump(b.dataset.k,+b.dataset.d)));
+function bindScrub(nv,numEl,k){let pid=null,sx=0,sy=0,acc=0;
+  nv.addEventListener('pointerdown',e=>{pid=e.pointerId;nv.setPointerCapture(pid);sx=e.clientX;sy=e.clientY;acc=0;numEl.classList.add('drag');});
+  nv.addEventListener('pointermove',e=>{if(pid!==e.pointerId)return;const d=(sy-e.clientY)+(e.clientX-sx)*.6,st=Math.trunc(d/16);if(st!==acc){bump(k,st-acc);acc=st;}});
+  const end=e=>{if(pid!==e.pointerId)return;pid=null;numEl.classList.remove('drag');};
+  nv.addEventListener('pointerup',end);nv.addEventListener('pointercancel',end);
+  nv.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowRight'){bump(k,1);e.preventDefault();}else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){bump(k,-1);e.preventDefault();}});}
+bindScrub($('nvW'),$('numW'),'w');bindScrub($('nvR'),$('numR'),'r');
+$('rirSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rir=+b.dataset.v;renderInput();});
+$('flagBtn').addEventListener('click',e=>{const f=$('flags');f.hidden=!f.hidden;e.currentTarget.setAttribute('aria-expanded',String(!f.hidden));});
+$('flags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('nudge').querySelector('span').textContent=`Flagged: ${b.textContent.toLowerCase()} on ${EX[cur].name.toLowerCase()}. Spotter lowered this set by one step and will suggest a swap if it comes back.`;
+  if(b.textContent.includes('shoulder')||b.textContent==='Chest'){EX[cur].w=Math.max(EX[cur].step,+(EX[cur].w-EX[cur].step).toFixed(2));const msg=$('nudge').querySelector('span').textContent;renderInput();renderEx();$('nudge').querySelector('span').textContent=msg;}});
+
+$('logBtn').addEventListener('click',()=>{const ex=EX[cur];const s={w:ex.w,r:ex.r,rir};ex.log.push(s);
+  const est=e1(s),pr=est>ex.best;
+  $('restLogged').textContent=`Logged ${fmt(s.w)} × ${s.r}`;
+  $('restE1').innerHTML=`${s.rir===3?'3+':s.rir} in reserve · est. max ${est.toFixed(1)} kg<br>`+(pr?`<b>+${(est-ex.best).toFixed(1)} kg · new best</b>`:`best ${ex.best.toFixed(1)} kg`);
+  if(pr)ex.best=+est.toFixed(1);
+  $('restNudge').querySelector('span').textContent=postNudge(ex,s);
+  if(s.r<ex.range[0])ex.w=Math.max(ex.step,+(s.w-ex.step).toFixed(2));
+  ex.r=Math.max(ex.range[0],Math.min(s.r,ex.range[1]));
+  let nx;if(ex.log.length<ex.total)nx=`<span class="ml">Next</span>Set ${ex.log.length+1} of ${ex.total} · ${fmt(ex.w)} × ${ex.r}`;
+  else if(cur<EX.length-1){const n=EX[cur+1];nx=`<span class="ml">Next lift</span>${n.name} · ${fmt(n.w)} ${n.unit} × ${n.range[0]}–${n.range[1]}`;}
+  else nx='<span class="ml">Next</span>StairMaster finisher · 12 min';
+  $('restNext').innerHTML=nx;
+  restTotal=ex.restS;restLeft=restTotal;phase='rest';$('flags').hidden=true;$('flagBtn').setAttribute('aria-expanded','false');
+  drawRest();renderAll();renderLoad();});
+function drawRest(){const m=Math.floor(Math.max(0,restLeft)/60),s=Math.max(0,restLeft)%60;$('restT').textContent=`${m}:${String(s).padStart(2,'0')}`;
+  $('rrFill').style.strokeDashoffset=(414.7*(1-Math.max(0,restLeft)/restTotal)).toFixed(1);}
+function endRest(){phase='work';const ex=EX[cur];if(ex&&ex.log.length>=ex.total)cur++;rir=1;renderAll();
+  if(cur>=EX.length){$('finisher').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});}else{$('scrollB').scrollTo({top:0,behavior:RM?'auto':'smooth'});}}
+$('bRest').addEventListener('click',e=>{const b=e.target.closest('[data-rest]');if(!b)return;const v=b.dataset.rest;
+  if(v==='skip'){endRest();return;}restLeft=Math.max(1,restLeft+ +v);restTotal=Math.max(restTotal,restLeft);drawRest();});
+
+const CAP={
+ pair:'Found a stepmill broadcasting <b>fitness-machine data</b> over Bluetooth (FTMS). Level, step rate and floors will stream live, and your heart rate comes from your watch or earbuds.',
+ snap:'Read from the console photo: <span class="mono">12:04 · 71 floors · 1,136 steps · level 8 · 143 kcal</span>. Tap any number to fix it before saving.',
+ pocket:'Counting steps with the phone\'s motion sensor. Floors come from the console at the end, because a barometer can\'t see stairs that never climb.'};
+$('caps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('capOut').innerHTML=CAP[b.dataset.cap];});
+
+setInterval(()=>{const t=Math.floor((Date.now()-t0)/1000);$('bTimer').textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+  const tg=phase==='rest'?104:131;hr+=(tg-hr)*.07+(Math.random()-.5)*1.6;$('bHr').textContent=Math.round(hr);
+  if(phase==='rest'){restLeft--;drawRest();if(restLeft<=0)endRest();}},1000);
+renderAll();
+
+/* =============== spec slider =============== */
+const sr=$('specRange'),sb=$('specBig'),su=$('specU');
+function spec(){const p=+sr.value/100,k=(Math.max(.45,Math.min(.97,p))-.45)/.52;const w=Math.round(105*p/2.5)*2.5;
+  sb.textContent=fmt(w);sb.style.fontWeight=Math.round(280+k*640);sb.style.fontStretch=(90+k*30).toFixed(0)+'%';su.textContent=`kg · ${sr.value}% of max`;}
+sr.addEventListener('input',spec);spec();
+})();
+</script>
+
+</html>
