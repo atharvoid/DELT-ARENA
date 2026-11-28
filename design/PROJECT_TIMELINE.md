@@ -16,10 +16,10 @@ If you still have the original cloud sessions open in claude.ai, their prompt hi
 |---|---|---|
 | 20 Nov 2026 22:00 | Empty repository created | commit `d8d1e2d` |
 | 22 Nov 2026 14:19 | First design direction: market research, system plan and a two-screen interactive prototype (Spotter agent, Thermal look) | `design/PLAN.md`, `design/prototype.html`, commit `78219c9` |
-| 25 Nov 2026 08:57 | Concept plan and first two screens, rebuilt as a single concept page | `concept/delt-arena.html`, commit `ea7a8c8` |
+| 25 Nov 2026 08:57 | Concept plan and first two screens, rebuilt as a single concept page | `design/concept-round-two.html`, commit `ea7a8c8` |
 | 25 Nov 2026 09:13 | Round two: three interactive directions (Pit Wall, Thermal, Now Lifting) with a comparison | same file, commit `1ba80b8` |
 | 25 Nov 2026 08:50 | You added the skill-zips folder (design and writing skills) | commit `c899153` |
-| 25 Nov 2026 18:42 to 18:52 | Research notes (seven files) and the full plan: five loops, 21 screens, the Tolerance design language | `research_notes/`, `reports/`, five commits |
+| 25 Nov 2026 18:42 to 18:52 | Research notes (seven files) and the full plan: five loops, 21 screens, the Tolerance design language | `design/research/`, `design/loops-and-screens-plan.md`, five commits |
 | 25 Nov 2026 21:08 to 21:13 | Two short sessions to install the Tether browser tool | local sessions |
 | 25 Nov 2026 21:14 to 21:22 | Eight research agents close the gaps; the report is updated; pushed | commit `85dd062` |
 | 28 Nov 2026 14:25 to 14:32 | You ask for a summary, then this single timeline file | this file |
@@ -57,7 +57,7 @@ You committed 17 skill archives (design, animation, accessibility, writing and r
 
 Your request (rebuilt from the commit message and the later comparison text). A fresh concept pass on Delt Arena, starting from a plan and two screens.
 
-What came back and what was built. `concept/delt-arena.html`, an interactive page of 456 lines. Commit `ea7a8c8`.
+What came back and what was built. `design/concept-round-two.html`, an interactive page of 456 lines. Commit `ea7a8c8`.
 
 ### 09:13 UTC (14:43 IST): round two, three interactive directions
 
@@ -79,9 +79,9 @@ Your request (not recoverable word for word). Research what the app needs across
 
 What came back and what was built, in five commits:
 
-- `6eed61f` (18:42): seven research notes in `research_notes/Delt Arena loops and screens/`: competitor UX, agentic coach UX, Android and Flutter platform, cardio machines, exercise media, stats and analytics, and training science. Most primary sites were blocked at the time, so every note ends with a list of gaps.
+- `6eed61f` (18:42): seven research notes in `design/research/`: competitor UX, agentic coach UX, Android and Flutter platform, cardio machines, exercise media, stats and analytics, and training science. Most primary sites were blocked at the time, so every note ends with a list of gaps.
 - `862a5b0`, `fda7780`, `85e7491` (18:47 to 18:49): drafts of the plan.
-- `afd5c19` (18:52): the finished plan, `reports/Delt Arena loops and screens.md` (about 520 lines). It describes five loops (plan, lift, ride the machine, read, adjust), 21 screens, and a new visual language called Tolerance (light, ink-based, one action colour per screen). The live set screen defaults to a predictive tap mode, with an optional voice mode. The Coach screen is tap-only, a rule engine computes every number, and the language model only picks cards and writes the explanation.
+- `afd5c19` (18:52): the finished plan, `design/loops-and-screens-plan.md` (about 520 lines). It describes five loops (plan, lift, ride the machine, read, adjust), 21 screens, and a new visual language called Tolerance (light, ink-based, one action colour per screen). The live set screen defaults to a predictive tap mode, with an optional voice mode. The Coach screen is tap-only, a rule engine computes every number, and the language model only picks cards and writes the explanation.
 
 ### 21:08 to 21:10 UTC (02:38 to 02:40 IST on 26 Nov): Tether setup, first session
 
@@ -108,9 +108,9 @@ Result: the Tether browser tool became available to Claude, which the next step 
 
 Your prompt, word for word:
 
-> Read reports/Delt Arena loops and screens.md and the notes in research_notes/Delt Arena loops and screens/. Each notes file has a Gaps section listing what was blocked. Use Tether with my browser tabs and launch Haiku subagents in parallel to close those gaps: Google Play reviews for Hevy, Strong, Fitbod, Alpha Progression, JEFIT and Gravl; Reddit threads (r/Hevy, r/strongapp, r/fitbod, r/weightroom); tap counts and screen flows from Mobbin; the Material 3 Expressive spec; Flutter docs; the FTMS and Concept2 PM5 specs; and the PubMed papers cited in training_science.md. Save the findings next to the existing notes, then update the plan report. Keep the one-hand predictive tap mode plus the optional voice mode on the live set screen. Write in plain human prose using the humanizer skill. Commit and push to this branch.
+> Read reports/Delt Arena loops and screens.md and the notes in design/research/. Each notes file has a Gaps section listing what was blocked. Use Tether with my browser tabs and launch Haiku subagents in parallel to close those gaps: Google Play reviews for Hevy, Strong, Fitbod, Alpha Progression, JEFIT and Gravl; Reddit threads (r/Hevy, r/strongapp, r/fitbod, r/weightroom); tap counts and screen flows from Mobbin; the Material 3 Expressive spec; Flutter docs; the FTMS and Concept2 PM5 specs; and the PubMed papers cited in training_science.md. Save the findings next to the existing notes, then update the plan report. Keep the one-hand predictive tap mode plus the optional voice mode on the live set screen. Write in plain human prose using the humanizer skill. Commit and push to this branch.
 
-What came back (all eight agents finished between 21:18 and 21:21 UTC, within about seven minutes). Eight Haiku agents ran in parallel in your browser and each saved a file in `research_notes/Delt Arena loops and screens/`:
+What came back (all eight agents finished between 21:18 and 21:21 UTC, within about seven minutes). Eight Haiku agents ran in parallel in your browser and each saved a file in `design/research/`:
 
 | File | What it holds | Main limit |
 |---|---|---|
@@ -159,14 +159,17 @@ What came back. This file.
 
 ## Where each thing lives now
 
-| Item | File | Branch |
-|---|---|---|
-| Original idea, two-screen prototype record | `design/CONCEPT.md` (copied at the end of this file) | `claude/wizardly-wozniak-s0moy1` |
-| First plan and two-screen prototype | `design/PLAN.md`, `design/prototype.html` | `claude/wizardly-wozniak-s0moy1` |
-| Three-direction concept page | `concept/delt-arena.html` | `claude/eager-fermi-levwhu` (not on `main`) |
-| Research notes, 15 files | `research_notes/Delt Arena loops and screens/` | `claude/eager-fermi-levwhu` |
-| Full plan (21 screens, Tolerance) | `reports/Delt Arena loops and screens.md` | `claude/eager-fermi-levwhu` |
-| This timeline | `design/PROJECT_TIMELINE.md` | `claude/eager-fermi-levwhu` |
+| Item | File |
+|---|---|
+| Original idea and record of the two-screen prototype | `design/CONCEPT.md` (also copied at the end of this file) |
+| First plan | `design/PLAN.md` |
+| First prototype, two phone screens | `design/prototype.html` |
+| Round two, three directions | `design/concept-round-two.html` |
+| Research notes, 15 files | `design/research/` |
+| Full plan (21 screens, Tolerance) | `design/loops-and-screens-plan.md` |
+| This timeline | `design/PROJECT_TIMELINE.md` |
+
+Everything now sits in the `design/` folder on the branch `claude/eager-fermi-levwhu`, which includes the earlier work merged in from `claude/wizardly-wozniak-s0moy1`. Only `skill-zips/` and `README.md` stay at the repository root.
 
 ## Still open
 

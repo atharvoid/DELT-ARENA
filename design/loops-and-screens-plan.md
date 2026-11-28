@@ -514,7 +514,7 @@ The design judgements are the Tolerance language and all of its values; the scre
 
 ## Second research pass
 
-A second pass sent eight read-only sessions into the user's own browser to close the gaps. Each saved a file next to the original notes, named `gap_*.md`, in `research_notes/Delt Arena loops and screens/`. Several sources stayed closed, so some gaps are now filled, some are narrower, and some still need a device or a paid account. The live set screen keeps both modes as designed: predictive tap by default, with the optional voice mode.
+A second pass sent eight read-only sessions into the user's own browser to close the gaps. Each saved a file next to the original notes, named `gap_*.md`, in `design/research/`. Several sources stayed closed, so some gaps are now filled, some are narrower, and some still need a device or a paid account. The live set screen keeps both modes as designed: predictive tap by default, with the optional voice mode.
 
 ### Corrections to the plan
 
